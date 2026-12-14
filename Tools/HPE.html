@@ -1,0 +1,863 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Hydropower Design & Energy Calculator | Engineering Sangrah</title>
+
+    <link rel="stylesheet" href="HPE.css">
+</head>
+
+<body>
+
+<main class="hydro-container">
+
+    <!-- Calculator Heading -->
+    <header class="hydro-header">
+        <h1>Hydropower Design & Energy Calculator</h1>
+        <p>
+            Calculate hydropower design parameters and energy
+            using monthly discharge data.
+        </p>
+    </header>
+
+
+    <!-- Monthly Discharge Data -->
+    <section class="hydro-section">
+
+        <div class="hydro-section-heading">
+            <h2>Monthly Discharge Data</h2>
+
+            <button
+                type="button"
+                class="toggle-monthly-btn"
+                id="toggleMonthly"
+                aria-expanded="false"
+                aria-controls="monthlyData"
+            >
+                Show
+                <span id="toggleIcon">▼</span>
+            </button>
+        </div>
+
+
+        <!-- Monthly Data Table -->
+        <div class="monthly-data-content" id="monthlyData" hidden>
+
+            <p class="section-description">
+                Enter the average monthly discharge values.
+            </p>
+
+            <div class="monthly-table-wrapper">
+
+                <table class="monthly-discharge-table">
+
+                    <thead>
+                        <tr>
+                            <th>Month</th>
+                            <th>Discharge (m³/s)</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        <tr>
+                            <td>January</td>
+                            <td>
+                                <input type="number" id="jan"
+                                    min="0" step="any" placeholder="Enter Q">
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <td>February</td>
+                            <td>
+                                <input type="number" id="feb"
+                                    min="0" step="any" placeholder="Enter Q">
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <td>March</td>
+                            <td>
+                                <input type="number" id="mar"
+                                    min="0" step="any" placeholder="Enter Q">
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <td>April</td>
+                            <td>
+                                <input type="number" id="apr"
+                                    min="0" step="any" placeholder="Enter Q">
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <td>May</td>
+                            <td>
+                                <input type="number" id="may"
+                                    min="0" step="any" placeholder="Enter Q">
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <td>June</td>
+                            <td>
+                                <input type="number" id="jun"
+                                    min="0" step="any" placeholder="Enter Q">
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <td>July</td>
+                            <td>
+                                <input type="number" id="jul"
+                                    min="0" step="any" placeholder="Enter Q">
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <td>August</td>
+                            <td>
+                                <input type="number" id="aug"
+                                    min="0" step="any" placeholder="Enter Q">
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <td>September</td>
+                            <td>
+                                <input type="number" id="sep"
+                                    min="0" step="any" placeholder="Enter Q">
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <td>October</td>
+                            <td>
+                                <input type="number" id="oct"
+                                    min="0" step="any" placeholder="Enter Q">
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <td>November</td>
+                            <td>
+                                <input type="number" id="nov"
+                                    min="0" step="any" placeholder="Enter Q">
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <td>December</td>
+                            <td>
+                                <input type="number" id="dec"
+                                    min="0" step="any" placeholder="Enter Q">
+                            </td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- Calculate Button -->
+    <section class="hydro-calculate-section">
+
+        <button
+            type="button"
+            id="calculateHydropower"
+            class="hydro-calculate-btn"
+        >
+            Calculate
+        </button>
+
+    </section>
+
+
+   <!-- RESULTS SECTION -->
+<section id="hydroResults" hidden>
+
+    <!-- FLOW DURATION CURVE -->
+    <div class="hydro-section">
+
+        <div class="hydro-section-heading">
+            <h2>For Flow Duration Curve</h2>
+        </div>
+
+        <div id="fdcResult">
+            <!-- FDC table will appear here -->
+        </div>
+
+    </div>
+
+
+    <!-- DISCHARGE AND PERCENTAGE OF TIME -->
+    <section class="hydro-calculation-section">
+
+        <h2>Discharge & Percentage of Time</h2>
+
+        <p class="section-description">
+            Calculate discharge for a given percentage of time
+            or percentage of time for a given discharge.
+        </p>
+
+        <!-- CALCULATION MODE -->
+        <div class="calculation-mode">
+
+            <label for="dischargeMode">
+                Select Calculation Mode
+            </label>
+
+            <select id="dischargeMode">
+
+                <option value="discharge">
+                    Discharge for Given Percentage of Time
+                </option>
+
+                <option value="percentage">
+                    Percentage of Time for Given Discharge
+                </option>
+
+            </select>
+
+        </div>
+
+
+        <!-- INPUT SECTION -->
+        <div class="discharge-input-section">
+
+            <div id="percentageInputGroup">
+
+                <label for="givenPercentage">
+                    Percentage of Time (%)
+                </label>
+
+                <input
+                    type="number"
+                    id="givenPercentage"
+                    placeholder="Enter percentage of time"
+                    min="0"
+                    max="100"
+                    step="any"
+                >
+
+            </div>
+
+
+            <div id="dischargeInputGroup" hidden>
+
+                <label for="givenDischarge">
+                    Discharge Q (m³/s)
+                </label>
+
+                <input
+                    type="number"
+                    id="givenDischarge"
+                    placeholder="Enter discharge"
+                    min="0"
+                    step="any"
+                >
+
+            </div>
+
+
+            <button type="button" id="calculateDischarge">
+                Calculate
+            </button>
+
+        </div>
+
+
+        <!-- ANSWER BOX -->
+<div id="dischargeAnswerBox" hidden>
+
+    <div class="answer-box-heading">
+        <span>CALCULATED ANSWER</span>
+        <span class="answer-check">✓</span>
+    </div>
+
+    <div class="answer-content">
+        <p id="answerLabel">Discharge (Q)</p>
+        <div>
+            <strong id="answerValue">0</strong>
+            <span id="answerUnit">m³/s</span>
+        </div>
+    </div>
+
+</div>
+
+
+<!-- SHOW / HIDE SOLUTION -->
+<div class="solution-toggle-section" id="solutionToggleSection" hidden>
+
+    <button type="button" id="toggleDischargeSolution">
+        Show Solution <span id="solutionToggleIcon">▼</span>
+    </button>
+
+    <div id="dischargeSolution" hidden>
+
+        <div class="solution-heading">
+            <h3>Step-by-Step Solution</h3>
+            <span class="solved-label">Solved</span>
+        </div>
+
+        <div id="dischargeSteps"></div>
+
+    </div>
+
+</div>
+
+    </section>
+
+    <!-- DESIGN DISCHARGE CALCULATION -->
+<section class="hydro-section" id="designDischargeSection">
+
+    <div class="hydro-section-heading">
+        <h2>Design Discharge Calculation</h2>
+    </div>
+
+    <!-- SELECT CALCULATION MODE -->
+    <div class="input-group">
+        <label for="designDischargeMode">
+            Design Discharge Method
+        </label>
+
+        <select id="designDischargeMode">
+            <option value="direct">Select Design Discharge</option>
+            <option value="fdc">Calculate Using Optimum Percentage of Time</option>
+        </select>
+    </div>
+
+    <!-- DIRECT DESIGN DISCHARGE -->
+    <div id="directDesignDischarge">
+
+        <div class="input-group">
+            <label for="directDesignQ">
+                Design Discharge (Qd)
+            </label>
+
+            <input
+                type="number"
+                id="directDesignQ"
+                placeholder="Enter design discharge"
+                min="0"
+                step="any"
+            >
+
+            <small>Enter design discharge in m³/s.</small>
+        </div>
+
+    </div>
+
+    <!-- FDC BASED DESIGN DISCHARGE -->
+    <div id="fdcDesignDischarge" hidden>
+
+        <p class="design-discharge-note">
+            Obtain the optimum percentage of time from the
+            Economic Analysis Calculator and enter it below
+            to calculate the corresponding design discharge
+            using the Flow Duration Curve (FDC).
+        </p>
+
+        <div class="input-group">
+            <label for="optimumPercentage">
+                Optimum Percentage of Time (%)
+            </label>
+
+            <input
+                type="number"
+                id="optimumPercentage"
+                placeholder="Enter optimum percentage of time"
+                min="0"
+                max="100"
+                step="any"
+            >
+        </div>
+
+    </div>
+
+    <button type="button" id="calculateDesignDischarge">
+          Enter / Calculate Design Discharge
+    </button>
+
+  <!-- DESIGN DISCHARGE ANSWER -->
+<div id="designDischargeAnswer" hidden>
+
+    <div class="answer-box-heading">
+        <span>CALCULATED ANSWER</span>
+        <span class="answer-check">✓</span>
+    </div>
+
+    <div class="answer-content">
+        <p>Design Discharge (Qd)</p>
+
+        <div>
+            <strong id="designDischargeValue">0</strong>
+            <span>m³/s</span>
+        </div>
+    </div>
+
+</div>
+
+<!-- SHOW / HIDE SOLUTION -->
+<div class="solution-toggle-section"
+     id="designSolutionToggleSection" hidden>
+
+    <button type="button" id="toggleDesignSolution">
+        Show Solution <span id="designSolutionToggleIcon">▼</span>
+    </button>
+
+    <div id="designDischargeSolution" hidden>
+
+        <div class="solution-heading">
+            <h3>Step-by-Step Solution</h3>
+            <span class="solved-label">Solved</span>
+        </div>
+
+        <div id="designDischargeSteps"></div>
+
+    </div>
+
+</div>
+
+</section>
+
+
+<!-- ==========================================
+     FLOW DURATION CURVE GRAPH
+========================================== -->
+
+<section class="hydro-section" id="fdcGraphSection">
+
+    <div class="hydro-section-heading">
+        <h2>Flow Duration Curve Graph</h2>
+    </div>
+
+    <p class="design-discharge-note">
+        Graphical representation of discharge against
+        percentage of time exceeded, showing estimated
+        discharge and design discharge.
+    </p>
+
+    <div class="fdc-graph-legend">
+
+        <div>
+            <span class="legend-line fdc-blue"></span>
+            Flow Duration Curve
+        </div>
+
+        <div>
+            <span class="legend-line fdc-orange"></span>
+            Estimated Discharge
+        </div>
+
+        <div>
+            <span class="legend-line fdc-red"></span>
+            Design Discharge
+        </div>
+
+    </div>
+
+    <div class="fdc-graph-container">
+        <canvas id="fdcChart"></canvas>
+    </div>
+
+    <div id="fdcGraphInterpretation" hidden>
+
+        <h3>Graph Interpretation</h3>
+
+        <div id="fdcGraphDetails"></div>
+
+    </div>
+
+</section>
+
+<!-- ==========================================
+     POWER & ENERGY CALCULATOR
+========================================== -->
+
+<section class="hydro-section" id="installedCapacitySection">
+
+    <div class="hydro-section-heading">
+        <h2>installed Capacity, Power, Energy, PDC Calculation</h2>
+    </div>
+
+    <p class="design-discharge-note">
+        Calculate installed capacity, power at mean flow,
+        firm power, total energy, primary energy,
+        secondary energy and plant factor.
+    </p>
+
+    <!-- DESIGN DISCHARGE -->
+
+    <div class="input-group">
+
+        <label for="capacityDesignQ">
+            Design Discharge (Qd) (m³/s)
+        </label>
+
+        <input
+            type="text"
+            id="capacityDesignQ"
+            readonly
+            placeholder="Calculate design discharge first"
+        >
+
+    </div>
+
+
+    <!-- NET HEAD -->
+
+    <div class="input-group">
+
+        <label for="capacityNetHead">
+            Net Head (H) (m)
+        </label>
+
+        <input
+            type="number"
+            id="capacityNetHead"
+            placeholder="Enter net head"
+            min="0"
+            step="any"
+        >
+
+    </div>
+
+
+    <!-- EFFICIENCY METHOD -->
+
+    <div class="input-group">
+
+        <label for="capacityEfficiencyMethod">
+            Overall Efficiency Method
+        </label>
+
+        <select id="capacityEfficiencyMethod">
+
+            <option value="direct">
+                Enter Overall Efficiency
+            </option>
+
+            <option value="component">
+                Calculate from Component Efficiencies
+            </option>
+
+        </select>
+
+    </div>
+
+
+    <!-- DIRECT OVERALL EFFICIENCY -->
+
+    <div id="capacityDirectEfficiency">
+
+        <div class="input-group">
+
+            <label for="capacityEfficiency">
+                Overall Efficiency (ηo) (%)
+            </label>
+
+            <input
+                type="number"
+                id="capacityEfficiency"
+                placeholder="Enter overall efficiency"
+                min="0"
+                max="100"
+                step="any"
+            >
+
+        </div>
+
+    </div>
+
+
+    <!-- COMPONENT EFFICIENCIES -->
+
+    <div id="capacityComponentEfficiency" hidden>
+
+        <p class="design-discharge-note">
+            Enter the available component efficiencies.
+            Leave unspecified values blank.
+        </p>
+
+        <div class="input-group">
+            <label for="capacityTurbineEfficiency">
+                Turbine Efficiency (%)
+            </label>
+            <input
+                type="number"
+                id="capacityTurbineEfficiency"
+                placeholder="Enter turbine efficiency"
+                min="0"
+                max="100"
+                step="any"
+            >
+        </div>
+
+        <div class="input-group">
+            <label for="capacityGeneratorEfficiency">
+                Generator Efficiency (%)
+            </label>
+            <input
+                type="number"
+                id="capacityGeneratorEfficiency"
+                placeholder="Enter generator efficiency"
+                min="0"
+                max="100"
+                step="any"
+            >
+        </div>
+
+        <div class="input-group">
+            <label for="capacityHydraulicEfficiency">
+                Hydraulic Efficiency (%)
+            </label>
+            <input
+                type="number"
+                id="capacityHydraulicEfficiency"
+                placeholder="Enter hydraulic efficiency"
+                min="0"
+                max="100"
+                step="any"
+            >
+        </div>
+
+        <div class="input-group">
+            <label for="capacityTransformerEfficiency">
+                Transformer Efficiency (%)
+            </label>
+            <input
+                type="number"
+                id="capacityTransformerEfficiency"
+                placeholder="Enter transformer efficiency"
+                min="0"
+                max="100"
+                step="any"
+            >
+        </div>
+
+    </div>
+
+
+    <!-- GRAVITY -->
+
+    <div class="input-group">
+
+        <label for="capacityGravity">
+            Gravitational Acceleration (g)
+        </label>
+
+        <input
+            type="text"
+            id="capacityGravity"
+            value="9.81 m/s²"
+            readonly
+        >
+
+    </div>
+
+
+    <!-- CALCULATE -->
+
+    <button
+        type="button"
+        id="calculateInstalledCapacity"
+    >
+        Calculate Power & Energy
+    </button>
+
+
+    <!-- RESULTS CONTAINER -->
+
+    <div id="powerEnergyResults" hidden>
+
+        <div class="hydro-section-heading">
+            <h2>Calculation Results</h2>
+        </div>
+
+        <!-- 1. INSTALLED CAPACITY -->
+        <div id="installedCapacityResult"></div>
+
+        <!-- 2. POWER AT MEAN FLOW -->
+        <div id="meanFlowPowerResult"></div>
+
+
+        <!-- POWER–ENERGY TABLE -->
+        <div id="powerEnergyTableResult">
+
+    <h3>3. Power–Energy Table</h3>
+
+    <div class="power-table-wrapper">
+
+        <table class="power-energy-table" id="powerEnergyTable">
+
+            <thead>
+                <tr>
+                    <th>Month</th>
+                    <th>Monthly Discharge<br>(m³/s)</th>
+                    <th>Discharge in Descending Order<br>(m³/s)</th>
+                    <th>Rank (m)</th>
+                    <th>% of Time</th>
+                    <th>Power<br>(MW)</th>
+                    <th>Actual Power<br>(MW)</th>
+                    <th>Energy<br>(GWh)</th>
+                </tr>
+            </thead>
+
+            <tbody id="powerEnergyTableBody">
+                <!-- JavaScript will generate rows here -->
+            </tbody>
+
+            <tfoot>
+                <tr>
+                    <td colspan="6"></td>
+                    <td>Total Energy</td>
+                    <td id="totalEnergyTableValue">—</td>
+                </tr>
+            </tfoot>
+
+        </table>
+
+    </div>
+
+</div>
+
+<!-- CALCULATION OF POWER -->
+<div id="powerCalculationSolutionResult"></div>
+
+<!-- CALCULATION OF ENERGY -->
+<div id="energyCalculationSolutionResult"></div>
+
+
+<div class="energy-result-card">
+        <h3>Total Energy</h3>
+        <div id="totalEnergySummaryResult"></div>
+    </div>
+
+    <div class="energy-result-card">
+        <h3>Firm (Primary) Energy</h3>
+        <div id="firmEnergySummaryResult"></div>
+    </div>
+
+    <div class="energy-result-card">
+        <h3>Secondary Energy</h3>
+        <div id="secondaryEnergySummaryResult"></div>
+    </div>
+
+ <!-- ==========================================
+     4. POWER DURATION CURVE
+========================================== -->
+
+<div id="powerDurationCurveResult">
+
+    <div class="hydro-section-heading">
+        <h3>4. Power Duration Curve</h3>
+    </div>
+
+    <p class="design-discharge-note">
+        Power and actual power plotted against percentage
+        of time exceeded, showing installed capacity and
+        firm power.
+    </p>
+
+    <!-- GRAPH LEGEND -->
+
+    <div class="fdc-graph-legend">
+
+        <div>
+            <span class="legend-line fdc-blue"></span>
+            Power
+        </div>
+
+        <div>
+            <span class="legend-line fdc-orange"></span>
+            Actual Power
+        </div>
+
+        <div>
+            <span class="legend-line fdc-red"></span>
+            Installed Capacity
+        </div>
+
+        <div>
+            <span class="legend-line pdc-firm"></span>
+            Firm Power
+        </div>
+
+        <div>
+            <span class="legend-line pdc-design"></span>
+            Design Discharge
+        </div>
+
+        <div>
+            <span class="legend-line pdc-primary"></span>
+            Firm(Primary) Energy
+        </div>
+
+        <div>
+            <span class="legend-line pdc-secondary"></span>
+            Secondary Energy
+        </div>
+
+    </div>
+
+   <!-- GRAPH -->
+
+<div class="fdc-graph-container" id="pdcGraphContainer">
+
+    <canvas id="pdcChart"></canvas>
+
+    <!-- GRAPH TOOLTIP -->
+    <div id="pdcTooltip"></div>
+
+</div>
+
+    <!-- ENERGY AND CAPACITY INFORMATION -->
+
+    <div class="pdc-information">
+
+        <div class="pdc-info-item">
+            <span>Installed Capacity</span>
+            <strong id="pdcInstalledCapacity">—</strong>
+        </div>
+
+        <div class="pdc-info-item">
+            <span>Firm Power</span>
+            <strong id="pdcFirmPower">—</strong>
+        </div>
+
+        <div class="pdc-info-item">
+            <span>Firm Energy</span>
+            <strong id="pdcFirmEnergy">—</strong>
+        </div>
+
+        <div class="pdc-info-item">
+            <span>Secondary Energy</span>
+            <strong id="pdcSecondaryEnergy">—</strong>
+        </div>
+
+    </div>
+
+</div>
+
+</section>
+
+</section>
+
+
+</main>
+
+
+<script src="HPE.js"></script>
+
+</body>
+</html>

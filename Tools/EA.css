@@ -1,0 +1,1236 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --navy: #071d49;
+    --deep-blue: #0b2d68;
+    --blue: #0866e9;
+    --light-blue: #eaf2ff;
+    --border: #d9e2f1;
+    --text: #15294d;
+}
+
+body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: #ffffff;
+    color: var(--text);
+    padding: 35px 18px 60px;
+}
+
+/* Main page */
+
+.economic-page {
+    width: 100%;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+/* Heading */
+
+.economic-heading {
+    margin-bottom: 28px;
+    padding: 10px 5px;
+}
+
+.economic-tag {
+    display: inline-block;
+    padding: 7px 14px;
+    margin-bottom: 15px;
+    background: #edf3ff;
+    color: var(--blue);
+    border: 1px solid #d4e2ff;
+    border-radius: 30px;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 1.2px;
+}
+
+.economic-heading h1 {
+    color: var(--navy);
+    font-size: clamp(27px, 5vw, 39px);
+    font-weight: 850;
+    line-height: 1.2;
+    letter-spacing: -1px;
+}
+
+.economic-heading p {
+    margin-top: 10px;
+    color: #52627c;
+    font-size: 16px;
+    line-height: 1.5;
+}
+
+/* Main 3D card */
+
+.economic-card {
+    position: relative;
+    padding: 28px;
+    background: #ffffff;
+    border: 1px solid #dce5f3;
+    border-radius: 22px;
+
+    box-shadow:
+        0 3px 0 #dce5f3,
+        0 8px 0 #f1f4fa,
+        0 16px 30px rgba(7, 29, 73, 0.10),
+        inset 0 1px 0 #ffffff;
+
+    overflow: hidden;
+}
+
+/* Decorative 3D top edge */
+
+.economic-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 28px;
+    width: 105px;
+    height: 5px;
+    background: linear-gradient(90deg, #0b2d68, #1477ff);
+    border-radius: 0 0 8px 8px;
+}
+
+.economic-card-heading {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding-bottom: 22px;
+    margin-bottom: 25px;
+    border-bottom: 2px solid #edf1f7;
+}
+
+.economic-heading-icon {
+    width: 52px;
+    height: 52px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+
+    color: #ffffff;
+    font-size: 29px;
+    font-weight: 800;
+
+    background: linear-gradient(145deg, #16458e, #071d49);
+    border-radius: 14px;
+
+    box-shadow:
+        0 5px 0 #041536,
+        0 9px 15px rgba(7, 29, 73, 0.22);
+}
+
+.economic-card-heading h2 {
+    color: var(--navy);
+    font-size: 23px;
+    font-weight: 800;
+}
+
+.economic-card-heading p {
+    margin-top: 4px;
+    color: #78869c;
+    font-size: 13px;
+}
+
+/* Form fields */
+
+.economic-form {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+}
+
+.economic-field {
+    width: 100%;
+}
+
+.economic-field > label {
+    display: block;
+    margin: 0 0 9px 2px;
+    color: var(--navy);
+    font-size: 15px;
+    font-weight: 750;
+}
+
+.economic-input-wrap {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    min-height: 54px;
+
+    background: #ffffff;
+    border: 1px solid #cbd7e9;
+    border-radius: 11px;
+    overflow: hidden;
+
+    box-shadow:
+        inset 0 2px 4px rgba(7, 29, 73, 0.045),
+        0 3px 0 #edf1f7;
+
+    transition: 0.2s ease;
+}
+
+.economic-input-wrap:focus-within {
+    border-color: var(--blue);
+    box-shadow:
+        0 0 0 3px rgba(8, 102, 233, 0.10),
+        0 4px 0 #dce8ff;
+}
+
+.economic-input-wrap input {
+    width: 100%;
+    min-width: 0;
+    height: 52px;
+    padding: 0 16px;
+
+    border: none;
+    outline: none;
+    background: transparent;
+
+    color: var(--navy);
+    font-size: 16px;
+    font-weight: 650;
+}
+
+.economic-input-wrap input::placeholder {
+    color: #a0aabb;
+    font-size: 14px;
+    font-weight: 400;
+}
+
+.economic-input-wrap span {
+    min-width: 78px;
+    height: 52px;
+    padding: 0 12px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: #f0f4fa;
+    border-left: 1px solid #dbe3ef;
+
+    color: var(--deep-blue);
+    font-size: 14px;
+    font-weight: 750;
+    white-space: nowrap;
+}
+
+/* O&M radio buttons */
+
+.economic-radio-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px 24px;
+    margin: 5px 2px 14px;
+}
+
+.economic-radio {
+    display: flex !important;
+    align-items: center;
+    gap: 9px;
+    margin: 0 !important;
+
+    color: #455673 !important;
+    font-size: 14px !important;
+    font-weight: 550 !important;
+    cursor: pointer;
+}
+
+.economic-radio input {
+    width: 17px;
+    height: 17px;
+    accent-color: var(--blue);
+    cursor: pointer;
+}
+
+/* Calculate button */
+
+.economic-calculate-btn {
+    position: relative;
+    width: 100%;
+    min-height: 59px;
+    margin-top: 30px;
+    padding: 12px 48px 12px 20px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+
+    border: 1px solid #3c8cff;
+    border-radius: 13px;
+
+    background: linear-gradient(
+        180deg,
+        #237cff 0%,
+        #0862df 55%,
+        #064bb9 100%
+    );
+
+    color: #ffffff;
+    font-size: 16px;
+    font-weight: 800;
+    cursor: pointer;
+
+    box-shadow:
+        0 5px 0 #063b91,
+        0 9px 0 #e4edfb,
+        0 13px 22px rgba(8, 85, 190, 0.25),
+        inset 0 1px 1px rgba(255, 255, 255, 0.45);
+
+    transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.economic-calculate-btn:hover {
+    transform: translateY(-2px);
+    box-shadow:
+        0 7px 0 #063b91,
+        0 12px 0 #e4edfb,
+        0 17px 25px rgba(8, 85, 190, 0.28),
+        inset 0 1px 1px rgba(255, 255, 255, 0.5);
+}
+
+.economic-calculate-btn:active {
+    transform: translateY(4px);
+    box-shadow:
+        0 1px 0 #063b91,
+        0 4px 10px rgba(8, 85, 190, 0.18);
+}
+
+.calculate-icon {
+    font-size: 25px;
+    line-height: 1;
+}
+
+.calculate-arrow {
+    position: absolute;
+    right: 17px;
+    font-size: 23px;
+    font-weight: 500;
+}
+
+/* Tablet and mobile */
+
+@media (max-width: 600px) {
+    body {
+        padding: 22px 13px 40px;
+    }
+
+    .economic-heading {
+        margin-bottom: 20px;
+    }
+
+    .economic-heading h1 {
+        font-size: 29px;
+    }
+
+    .economic-heading p {
+        font-size: 14px;
+    }
+
+    .economic-card {
+        padding: 21px 16px 25px;
+        border-radius: 17px;
+    }
+
+    .economic-card-heading {
+        gap: 12px;
+        margin-bottom: 22px;
+        padding-bottom: 18px;
+    }
+
+    .economic-heading-icon {
+        width: 45px;
+        height: 45px;
+        font-size: 25px;
+    }
+
+    .economic-card-heading h2 {
+        font-size: 20px;
+    }
+
+    .economic-card-heading p {
+        font-size: 12px;
+    }
+
+    .economic-form {
+        gap: 19px;
+    }
+
+    .economic-field > label {
+        font-size: 14px;
+    }
+
+    .economic-input-wrap,
+    .economic-input-wrap input,
+    .economic-input-wrap span {
+        min-height: 50px;
+        height: 50px;
+    }
+
+    .economic-input-wrap input {
+        font-size: 15px;
+        padding: 0 12px;
+    }
+
+    .economic-input-wrap span {
+        min-width: 70px;
+        padding: 0 9px;
+        font-size: 13px;
+    }
+
+    .economic-radio-group {
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .economic-radio {
+        font-size: 13px !important;
+    }
+
+    .economic-calculate-btn {
+        min-height: 55px;
+        margin-top: 27px;
+        font-size: 14px;
+        padding-left: 12px;
+        gap: 8px;
+    }
+
+    .calculate-arrow {
+        right: 13px;
+    }
+}
+
+@media (max-width: 360px) {
+    .economic-heading h1 {
+        font-size: 25px;
+    }
+
+    .economic-card {
+        padding-left: 13px;
+        padding-right: 13px;
+    }
+
+    .economic-input-wrap span {
+        min-width: 62px;
+        font-size: 12px;
+    }
+
+    .economic-calculate-btn {
+        font-size: 13px;
+    }
+}
+
+
+
+/* ==========================================
+   ENGINEERING SANGRAH
+   ECONOMIC ANALYSIS - PREMIUM 3D SOLUTION
+   ========================================== */
+
+/* Main output area */
+
+.economic-output {
+    display: block !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 35px auto 50px !important;
+    padding: 0 !important;
+    color: #15294d !important;
+    overflow: visible !important;
+}
+
+/* Layout */
+
+.economic-layout {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 25px !important;
+    width: 100% !important;
+    min-width: 0 !important;
+}
+
+/* ==========================================
+   CALCULATION RESULT CARD
+   ========================================== */
+
+.economic-result {
+    width: 100% !important;
+    max-width: 390px !important;
+    padding: 25px !important;
+    margin: 0 !important;
+
+    background: #ffffff !important;
+    border: 1px solid #d6e0ef !important;
+    border-left: 6px solid #0b4da5 !important;
+    border-radius: 16px !important;
+
+    color: #102750 !important;
+
+    box-shadow:
+        0 4px 0 #dce5f2,
+        0 9px 20px rgba(7, 29, 73, 0.10),
+        inset 0 1px 0 #ffffff !important;
+}
+
+.economic-solved {
+    display: inline-block !important;
+    padding: 0 !important;
+    margin-bottom: 12px !important;
+
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+
+    color: #16803c !important;
+    font-size: 14px !important;
+    font-weight: 850 !important;
+}
+
+.economic-result h3 {
+    color: #071d49 !important;
+    font-size: 21px !important;
+    font-weight: 850 !important;
+    margin: 0 0 12px !important;
+}
+
+.economic-result .economic-value {
+    color: #0b4da5 !important;
+    font-size: 38px !important;
+    font-weight: 900 !important;
+    line-height: 1.2 !important;
+    margin: 12px 0 !important;
+}
+
+.economic-result p {
+    color: #596b85 !important;
+    font-size: 14px !important;
+    line-height: 1.6 !important;
+}
+
+/* ==========================================
+   MAIN SOLUTION CARD
+   ========================================== */
+
+.economic-solution {
+    display: block !important;
+    width: 100% !important;
+    min-width: 0 !important;
+
+    padding: 30px !important;
+    margin: 0 !important;
+
+    background: #ffffff !important;
+    border: 1px solid #d7e1ef !important;
+    border-radius: 19px !important;
+
+    color: #263b5c !important;
+
+    box-shadow:
+        0 4px 0 #e4ebf5,
+        0 12px 28px rgba(7, 29, 73, 0.09),
+        inset 0 1px 0 #ffffff !important;
+}
+
+.economic-solution h3 {
+    color: #071d49 !important;
+    font-size: 26px !important;
+    font-weight: 850 !important;
+    margin: 0 0 12px !important;
+}
+
+.economic-solution > p {
+    color: #65758d !important;
+    font-size: 15px !important;
+    line-height: 1.8 !important;
+    margin: 0 0 22px !important;
+}
+
+/* ==========================================
+   SHOW / HIDE BUTTON
+   ========================================== */
+
+.economic-solution-toggle {
+    display: block !important;
+    width: 100% !important;
+    min-height: 54px !important;
+
+    margin: 20px 0 28px !important;
+    padding: 13px 18px !important;
+
+    background: linear-gradient(
+        180deg,
+        #247df4,
+        #0753bd
+    ) !important;
+
+    color: #ffffff !important;
+    border: 1px solid #3988f5 !important;
+    border-radius: 12px !important;
+
+    font-size: 15px !important;
+    font-weight: 800 !important;
+    font-family: inherit !important;
+
+    cursor: pointer !important;
+
+    box-shadow:
+        0 4px 0 #06377e,
+        0 8px 15px rgba(7, 65, 150, 0.18),
+        inset 0 1px 0 rgba(255,255,255,0.35) !important;
+
+    transition: 0.2s ease !important;
+}
+
+.economic-solution-toggle:hover {
+    transform: translateY(-2px) !important;
+    box-shadow:
+        0 6px 0 #06377e,
+        0 11px 18px rgba(7, 65, 150, 0.20) !important;
+}
+
+.economic-solution-toggle:active {
+    transform: translateY(3px) !important;
+    box-shadow: 0 1px 0 #06377e !important;
+}
+
+/* ==========================================
+   GIVEN DATA CARD
+   ========================================== */
+
+.economic-given-data {
+    display: block !important;
+    width: 100% !important;
+    min-width: 0 !important;
+
+    padding: 22px !important;
+    margin: 0 0 27px !important;
+
+    background: #f7f9fd !important;
+    border: 1px solid #dce5f1 !important;
+    border-radius: 14px !important;
+
+    box-shadow:
+        0 3px 0 #e5ebf4,
+        0 7px 14px rgba(7, 29, 73, 0.055) !important;
+}
+
+.economic-given-data h4 {
+    color: #0b2b60 !important;
+    font-size: 19px !important;
+    font-weight: 850 !important;
+    margin: 0 0 15px !important;
+}
+
+.economic-given-data p {
+    color: #3e506b !important;
+    font-size: 15px !important;
+    line-height: 1.8 !important;
+    margin: 7px 0 !important;
+    overflow-wrap: anywhere !important;
+}
+
+/* ==========================================
+   INDIVIDUAL 3D STEP CARDS
+   ========================================== */
+
+.economic-step {
+    display: block !important;
+    position: relative !important;
+
+    width: 100% !important;
+    min-width: 0 !important;
+
+    padding: 23px !important;
+    margin: 0 0 23px !important;
+
+    background: linear-gradient(
+        145deg,
+        #ffffff,
+        #f8faff
+    ) !important;
+
+    border: 1px solid #d8e2f1 !important;
+    border-radius: 15px !important;
+
+    box-shadow:
+        0 4px 0 #e0e8f4,
+        0 9px 18px rgba(7, 29, 73, 0.075),
+        inset 0 1px 0 #ffffff !important;
+
+    transition: transform 0.2s ease,
+                box-shadow 0.2s ease !important;
+}
+
+.economic-step:hover {
+    transform: translateY(-2px) !important;
+
+    box-shadow:
+        0 6px 0 #d9e4f3,
+        0 13px 22px rgba(7, 29, 73, 0.10) !important;
+}
+
+/* Step headings */
+
+.economic-step h4 {
+    display: block !important;
+    width: 100% !important;
+
+    color: #092653 !important;
+    font-size: 17px !important;
+    font-weight: 850 !important;
+    line-height: 1.65 !important;
+
+    margin: 0 0 17px !important;
+
+    white-space: normal !important;
+    overflow-wrap: anywhere !important;
+    word-break: normal !important;
+}
+
+.economic-step > p {
+    color: #52647f !important;
+    font-size: 15px !important;
+    line-height: 1.8 !important;
+    margin: 10px 0 !important;
+}
+
+/* ==========================================
+   3D FORMULA BOXES
+   ========================================== */
+
+.economic-formula {
+    display: block !important;
+    width: 100% !important;
+    min-width: 0 !important;
+
+    padding: 20px !important;
+    margin: 0 !important;
+
+    background: #f0f5ff !important;
+    border: 1px solid #d4e1f4 !important;
+    border-left: 5px solid #0b4da5 !important;
+    border-radius: 11px !important;
+
+    color: #18375f !important;
+
+    box-shadow:
+        0 3px 0 #dce7f7,
+        0 6px 13px rgba(7, 29, 73, 0.055),
+        inset 0 1px 0 #ffffff !important;
+
+    overflow-wrap: anywhere !important;
+    word-break: normal !important;
+}
+
+.economic-formula p {
+    color: #18375f !important;
+    font-size: 15px !important;
+    line-height: 1.9 !important;
+
+    margin: 9px 0 !important;
+    overflow-wrap: anywhere !important;
+}
+
+/* ==========================================
+   FINAL ANSWER
+   ========================================== */
+
+.economic-final-answer {
+    display: block !important;
+    width: 100% !important;
+
+    padding: 23px !important;
+    margin: 18px 0 !important;
+
+    background: linear-gradient(
+        145deg,
+        #0c3476,
+        #061d49
+    ) !important;
+
+    border: 1px solid #315b99 !important;
+    border-radius: 14px !important;
+
+    color: #ffffff !important;
+
+    box-shadow:
+        0 4px 0 #04132f,
+        0 9px 18px rgba(7, 29, 73, 0.19),
+        inset 0 1px 0 rgba(255,255,255,0.18) !important;
+}
+
+.economic-final-answer strong {
+    display: block !important;
+    color: #ffffff !important;
+    font-size: 22px !important;
+    line-height: 1.6 !important;
+    overflow-wrap: anywhere !important;
+}
+
+/* ==========================================
+   NOTE AFTER FINAL ANSWER
+   ========================================== */
+
+.economic-step > p:last-child {
+    color: #52647f !important;
+    line-height: 1.9 !important;
+}
+
+/* ==========================================
+   MOBILE RESPONSIVE
+   ========================================== */
+
+@media (max-width: 600px) {
+
+    .economic-output {
+        margin-top: 25px !important;
+        padding: 0 !important;
+    }
+
+    .economic-layout {
+        gap: 20px !important;
+    }
+
+    .economic-result {
+        max-width: 100% !important;
+        padding: 21px !important;
+    }
+
+    .economic-result .economic-value {
+        font-size: 34px !important;
+    }
+
+    .economic-solution {
+        padding: 20px 13px !important;
+        border-radius: 15px !important;
+    }
+
+    .economic-solution h3 {
+        font-size: 23px !important;
+    }
+
+    .economic-given-data {
+        padding: 17px 13px !important;
+        margin-bottom: 20px !important;
+    }
+
+    .economic-given-data p {
+        font-size: 14px !important;
+    }
+
+    .economic-step {
+        padding: 18px 13px !important;
+        margin-bottom: 19px !important;
+        border-radius: 13px !important;
+    }
+
+    .economic-step h4 {
+        font-size: 15px !important;
+        line-height: 1.7 !important;
+    }
+
+    .economic-formula {
+        padding: 15px 12px !important;
+    }
+
+    .economic-formula p {
+        font-size: 14px !important;
+        line-height: 1.85 !important;
+    }
+
+    .economic-final-answer {
+        padding: 18px 13px !important;
+    }
+
+    .economic-final-answer strong {
+        font-size: 18px !important;
+    }
+}
+
+/* Prevent horizontal overflow */
+
+.economic-output,
+.economic-output * {
+    box-sizing: border-box !important;
+}
+
+.economic-output p,
+.economic-output h3,
+.economic-output h4 {
+    max-width: 100% !important;
+    white-space: normal !important;
+    overflow-wrap: anywhere !important;
+}
+
+
+
+/* =========================================
+   ECONOMIC ANALYSIS - 3D INPUT DESIGN
+   ========================================= */
+
+/* Main calculator card */
+
+.economic-card {
+    background: #ffffff;
+    border: 1px solid #d5e0ef;
+    border-radius: 20px;
+    padding: 30px;
+
+    box-shadow:
+        0 4px 0 #e0e8f3,
+        0 10px 25px rgba(7, 29, 73, 0.09),
+        inset 0 1px 0 #ffffff;
+}
+
+/* Card heading */
+
+.economic-card-heading {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding-bottom: 23px;
+    margin-bottom: 27px;
+    border-bottom: 1px solid #e4eaf3;
+}
+
+.economic-heading-icon {
+    width: 54px;
+    height: 54px;
+    flex-shrink: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: linear-gradient(145deg, #17488e, #071d49);
+    color: #ffffff;
+    font-size: 29px;
+    font-weight: 800;
+    border-radius: 15px;
+
+    box-shadow:
+        0 4px 0 #041536,
+        0 8px 15px rgba(7, 29, 73, 0.20);
+}
+
+.economic-card-heading h2 {
+    color: #071d49;
+    font-size: 23px;
+    font-weight: 850;
+}
+
+.economic-card-heading p {
+    color: #74839a;
+    font-size: 13px;
+    margin-top: 5px;
+}
+
+/* Form spacing */
+
+.economic-form {
+    display: flex;
+    flex-direction: column;
+    gap: 23px;
+}
+
+.economic-field {
+    width: 100%;
+    min-width: 0;
+}
+
+.economic-field > label {
+    display: block;
+    color: #0b2856;
+    font-size: 15px;
+    font-weight: 750;
+    margin: 0 0 10px 2px;
+}
+
+/* Input boxes */
+
+.economic-input-wrap {
+    width: 100%;
+    min-height: 56px;
+
+    display: flex;
+    align-items: center;
+
+    background: #ffffff;
+    border: 1px solid #cbd8e9;
+    border-radius: 12px;
+    overflow: hidden;
+
+    box-shadow:
+        0 3px 0 #e6ecf5,
+        inset 0 2px 4px rgba(7, 29, 73, 0.035);
+
+    transition: 0.2s ease;
+}
+
+.economic-input-wrap:focus-within {
+    border-color: #1474ed;
+
+    box-shadow:
+        0 0 0 3px rgba(20, 116, 237, 0.10),
+        0 4px 0 #d8e7ff;
+}
+
+.economic-input-wrap input {
+    width: 100%;
+    min-width: 0;
+    height: 54px;
+    padding: 0 16px;
+
+    background: transparent;
+    border: none;
+    outline: none;
+
+    color: #0b2856;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.economic-input-wrap input::placeholder {
+    color: #9ba8ba;
+    font-size: 14px;
+    font-weight: 400;
+}
+
+.economic-input-wrap span {
+    min-width: 85px;
+    height: 54px;
+    padding: 0 12px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: #edf3fb;
+    border-left: 1px solid #d8e2ef;
+
+    color: #0b397b;
+    font-size: 13px;
+    font-weight: 800;
+    white-space: nowrap;
+}
+
+/* =========================================
+   O&M SELECTION - 3D SELECTABLE CARDS
+   ========================================= */
+
+.economic-radio-group {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin: 5px 0 17px;
+}
+
+.economic-radio {
+    position: relative;
+
+    display: flex !important;
+    align-items: center;
+    gap: 9px;
+
+    min-width: 0;
+    min-height: 55px;
+    padding: 12px;
+
+    background: #ffffff;
+    border: 1px solid #d5e0ef;
+    border-radius: 11px;
+
+    color: #40536f !important;
+    font-size: 13px !important;
+    font-weight: 650 !important;
+
+    cursor: pointer;
+
+    box-shadow:
+        0 3px 0 #e5ebf4,
+        0 5px 10px rgba(7, 29, 73, 0.045);
+
+    transition: 0.2s ease;
+}
+
+.economic-radio:has(input:checked) {
+    background: #edf4ff;
+    border-color: #2478e5;
+    color: #0b4da5 !important;
+
+    box-shadow:
+        0 3px 0 #c8dcfa,
+        0 6px 12px rgba(8, 102, 233, 0.10);
+}
+
+.economic-radio input {
+    width: 17px;
+    height: 17px;
+    flex-shrink: 0;
+    accent-color: #0866e9;
+    cursor: pointer;
+}
+
+.economic-radio .radio-mark {
+    display: none;
+}
+
+/* Calculate button */
+
+.economic-calculate-btn {
+    width: 100%;
+    min-height: 60px;
+    position: relative;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+
+    margin-top: 30px;
+    padding: 13px 48px 13px 18px;
+
+    background: linear-gradient(
+        180deg,
+        #287ff5,
+        #0861d9 55%,
+        #064bb5
+    );
+
+    border: 1px solid #3988f5;
+    border-radius: 13px;
+
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 800;
+
+    cursor: pointer;
+
+    box-shadow:
+        0 5px 0 #063b91,
+        0 9px 0 #e4edfb,
+        0 13px 20px rgba(8, 85, 190, 0.20),
+        inset 0 1px 1px rgba(255,255,255,0.4);
+
+    transition: 0.2s ease;
+}
+
+.economic-calculate-btn:hover {
+    transform: translateY(-2px);
+
+    box-shadow:
+        0 7px 0 #063b91,
+        0 11px 0 #e4edfb,
+        0 16px 23px rgba(8, 85, 190, 0.23);
+}
+
+.economic-calculate-btn:active {
+    transform: translateY(4px);
+    box-shadow: 0 1px 0 #063b91;
+}
+
+.calculate-icon {
+    font-size: 24px;
+}
+
+.calculate-arrow {
+    position: absolute;
+    right: 17px;
+    font-size: 23px;
+}
+
+/* =========================================
+   MOBILE RESPONSIVE
+   ========================================= */
+
+@media (max-width: 600px) {
+
+    .economic-card {
+        padding: 21px 16px 25px;
+        border-radius: 17px;
+    }
+
+    .economic-card-heading {
+        gap: 12px;
+        margin-bottom: 22px;
+        padding-bottom: 18px;
+    }
+
+    .economic-heading-icon {
+        width: 46px;
+        height: 46px;
+        font-size: 25px;
+    }
+
+    .economic-card-heading h2 {
+        font-size: 20px;
+    }
+
+    .economic-form {
+        gap: 20px;
+    }
+
+    .economic-field > label {
+        font-size: 14px;
+    }
+
+    .economic-input-wrap,
+    .economic-input-wrap input,
+    .economic-input-wrap span {
+        height: 51px;
+        min-height: 51px;
+    }
+
+    .economic-input-wrap input {
+        font-size: 15px;
+        padding: 0 12px;
+    }
+
+    .economic-input-wrap span {
+        min-width: 70px;
+        font-size: 12px;
+        padding: 0 8px;
+    }
+
+    .economic-radio-group {
+        gap: 9px;
+    }
+
+    .economic-radio {
+        min-height: 57px;
+        padding: 9px;
+        font-size: 12px !important;
+    }
+
+    .economic-calculate-btn {
+        min-height: 56px;
+        margin-top: 25px;
+        font-size: 14px;
+        padding-left: 10px;
+        gap: 8px;
+    }
+}
+
+@media (max-width: 360px) {
+
+    .economic-radio-group {
+        grid-template-columns: 1fr;
+    }
+
+    .economic-card {
+        padding-left: 13px;
+        padding-right: 13px;
+    }
+
+    .economic-calculate-btn {
+        font-size: 13px;
+    }
+}
+
+

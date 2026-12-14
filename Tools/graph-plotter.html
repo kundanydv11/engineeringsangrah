@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Engineering Sutra | Graph Plotter</title>
+
+    <link rel="stylesheet" href="graph-plotter.css">
+
+    <!-- Plotly graph library -->
+    <script src="https://cdn.plot.ly/plotly-3.0.1.min.js"></script>
+
+    <!-- Math.js library -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjs/14.2.1/math.min.js"></script>
+</head>
+
+<body>
+
+    <main class="container">
+          <!-- Page Introduction -->
+        <section class="intro">
+            <span class="eyebrow"></span>
+
+            <h1>Graph Plotter</h1>
+
+            <p>
+                Plot mathematical equations, visualize engineering
+                data and explore relationships between variables.
+            </p>
+        </section>
+
+
+       
+
+        <!-- Main Workspace -->
+        <section class="workspace">
+            
+
+            <!-- Left Control Panel -->
+            <aside class="control-panel">
+                 
+                <div class="panel-heading">
+                    <h2>Graph Settings</h2>
+                    <p>Configure your graph</p>
+                </div>
+
+
+                <!-- Plotting Mode -->
+                <div class="form-group">
+                    <label>Plotting Mode</label>
+
+                    <div class="mode-options">
+
+                        <button
+                            id="equationTab"
+                            class="mode-btn active"
+                            type="button">
+                            Equation
+                        </button>
+
+                        <button
+                            id="dataTab"
+                            class="mode-btn"
+                            type="button">
+                            Data Plot
+                        </button>
+
+                    </div>
+                </div>
+
+
+                <!-- Equation Section -->
+                <section id="equationSection" class="input-section">
+
+                    <h3>Equation Plotter</h3>
+
+                    <p class="section-description">
+                        Enter a mathematical equation to plot.
+                    </p>
+
+                    <div class="form-group">
+                        <label for="equation">Equation</label>
+
+                        <input
+                            type="text"
+                            id="equation"
+                            placeholder="Example: y = x^2">
+                    </div>
+
+                    <div class="examples">
+                        <span>Examples:</span>
+
+                        <button type="button">y = x²</button>
+                        <button type="button">y = 2x + 3</button>
+                        <button type="button">y = sin(x)</button>
+                    </div>
+
+                    <button
+                        id="addEquation"
+                        class="primary-btn full-width"
+                        type="button">
+                        + Add Equation
+                    </button>
+
+                    <!-- Added Equations -->
+                    <div id="equationList" class="equation-list">
+
+                        <div class="equation-item">
+                            <span class="equation-color blue"></span>
+                            <span>y = x²</span>
+                            <button type="button" aria-label="Remove equation">
+                                ×
+                            </button>
+                        </div>
+
+                        <div class="equation-item">
+                            <span class="equation-color orange"></span>
+                            <span>y = 2x + 3</span>
+                            <button type="button" aria-label="Remove equation">
+                                ×
+                            </button>
+                        </div>
+
+                    </div>
+
+                </section>
+
+
+                <!-- Data Plot Section -->
+                <section
+                    id="dataSection"
+                    class="input-section"
+                    style="display: none;">
+
+                    <h3>Engineering Data</h3>
+
+                    <p class="section-description">
+                        Plot your experimental or calculated values.
+                    </p>
+
+                    <!-- Equation for automatic Y calculation -->
+                    <div class="data-equation">
+
+                        <label for="dataEquation">Equation</label>
+
+                        <input
+                            type="text"
+                            id="dataEquation"
+                            value=""
+                            placeholder="Example: y = x^2">
+
+                        <p>
+                            Enter an equation to calculate Y automatically.
+                        </p>
+
+                    </div>
+
+                    <!-- Data Series Name -->
+                    <div class="form-group">
+
+                        <label for="dataName">Data Series Name</label>
+
+                        <input
+                            type="text"
+                            id="dataName"
+                            placeholder="Example: Velocity vs Time">
+
+                    </div>
+
+                    <!-- Data Table -->
+                    <div class="data-table-wrapper">
+
+                        <table class="data-table">
+
+                            <thead>
+                                <tr>
+                                    <th>X</th>
+                                    <th>Y</th>
+                                    <th></th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="dataTableBody">
+
+                                <tr>
+                                    <td>
+                                        <input type="number" value="1">
+                                    </td>
+                                    <td>
+                                        <input type="number" value="10">
+                                    </td>
+                                    <td>
+                                        <button type="button">×</button>
+                                    </td>
+                                </tr>
+
+                                <tr>
+                                    <td>
+                                        <input type="number" value="2">
+                                    </td>
+                                    <td>
+                                        <input type="number" value="20">
+                                    </td>
+                                    <td>
+                                        <button type="button">×</button>
+                                    </td>
+                                </tr>
+
+                                <tr>
+                                    <td>
+                                        <input type="number" value="3">
+                                    </td>
+                                    <td>
+                                        <input type="number" value="35">
+                                    </td>
+                                    <td>
+                                        <button type="button">×</button>
+                                    </td>
+                                </tr>
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                    <button
+                        id="addDataRow"
+                        class="secondary-btn full-width"
+                        type="button">
+                        + Add Data Row
+                    </button>
+
+                </section>
+
+
+                <!-- Graph Type -->
+                <section
+                    id="graphTypeSection"
+                    class="input-section"
+                    style="display: none;">
+
+                    <h3>Graph Type</h3>
+
+                    <div class="form-group">
+
+                        <label for="graphType">Select Graph Style</label>
+
+                        <select id="graphType">
+                            <option value="line">Line Graph</option>
+                            <option value="scatter">Scatter Plot</option>
+                            <option value="bar">Bar Graph</option>
+                            <option value="area">Area Graph</option>
+                        </select>
+
+                    </div>
+
+                </section>
+
+
+                <!-- Shared Axis Settings -->
+                <section class="input-section">
+
+                    <h3>Axis Settings</h3>
+
+                    <div class="axis-grid">
+
+                        <div class="form-group">
+                            <label for="xMin">X Minimum</label>
+                            <input type="number" id="xMin" value="-10">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="xMax">X Maximum</label>
+                            <input type="number" id="xMax" value="10">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="yMin">Y Minimum</label>
+                            <input type="number" id="yMin" value="-10">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="yMax">Y Maximum</label>
+                            <input type="number" id="yMax" value="10">
+                        </div>
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label for="xLabel">X Axis Label</label>
+
+                        <input
+                            type="text"
+                            id="xLabel"
+                            placeholder="Example: Time (s)">
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label for="yLabel">Y Axis Label</label>
+
+                        <input
+                            type="text"
+                            id="yLabel"
+                            placeholder="Example: Velocity (m/s)">
+
+                    </div>
+
+                </section>
+
+
+                <!-- Data Plot Actions -->
+                <div
+                    id="dataActions"
+                    class="action-buttons"
+                    style="display: none;">
+
+                    <button
+                        id="plotData"
+                        class="primary-btn full-width"
+                        type="button">
+                        Plot Data
+                    </button>
+
+                <!--    <button
+                        id="importCSV"
+                        class="secondary-btn full-width"
+                        type="button">
+                        Import CSV File
+                    </button>
+
+                    <input
+                        type="file"
+                        id="csvFile"
+                        accept=".csv"
+                        hidden> -->
+
+                </div>
+
+
+                <!-- Equation Plot Actions -->
+                <div id="equationActions" class="action-buttons">
+
+                    <button
+                        id="plotGraph"
+                        class="primary-btn full-width"
+                        type="button">
+                        Plot Graph
+                    </button>
+
+                    <button
+                        id="resetGraph"
+                        class="outline-btn full-width"
+                        type="button">
+                        Reset Settings
+                    </button>
+
+                </div>
+
+            </aside>
+
+
+            <!-- Right Graph Panel -->
+            <section class="graph-panel">
+
+                <div class="graph-header">
+
+                    <div>
+                        <h2>Graph Visualization</h2>
+                        <p>Explore your plotted results</p>
+                    </div>
+
+                    <div class="graph-actions">
+
+                        <button id="resetZoom" type="button">
+                            Reset Zoom
+                        </button>
+
+                        <button id="downloadPNG" type="button">
+                            Download PNG
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Graph Display -->
+                <div class="graph-container">
+
+                    <div id="graph">
+
+                        <div class="graph-placeholder">
+
+                            <div class="graph-icon">⌁</div>
+
+                            <h3>Your graph will appear here</h3>
+
+                            <p>
+                                Enter an equation or engineering data
+                                and click Plot Graph.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Graph Information -->
+                <div class="graph-info">
+
+                    <div class="info-card">
+                        <span>Plot Type</span>
+                        <strong>Not plotted</strong>
+                    </div>
+
+                    <div class="info-card">
+                        <span>Data Points</span>
+                        <strong>0</strong>
+                    </div>
+
+                    <div class="info-card">
+                        <span>Series</span>
+                        <strong>0</strong>
+                    </div>
+
+                </div>
+
+
+                <!-- Graph Features -->
+                <section class="features">
+
+                    <h3>Available Graph Features</h3>
+
+                    <div class="feature-grid">
+
+                        <div class="feature-item">
+                            <span>⌕</span>
+                            <div>
+                                <strong>Zoom</strong>
+                                <p>Explore graph details.</p>
+                            </div>
+                        </div>
+
+                        <div class="feature-item">
+                            <span>↔️</span>
+                            <div>
+                                <strong>Pan</strong>
+                                <p>Move around the graph.</p>
+                            </div>
+                        </div>
+
+                        <div class="feature-item">
+                            <span>⌖</span>
+                            <div>
+                                <strong>Coordinates</strong>
+                                <p>Inspect plotted values.</p>
+                            </div>
+                        </div>
+
+                        <div class="feature-item">
+                            <span>↓</span>
+                            <div>
+                                <strong>Export</strong>
+                                <p>Save your graph as an image.</p>
+                            </div>
+                        </div>
+
+                    </div>
+
+                </section>
+
+            </section>
+
+        </section>
+
+    </main>
+
+
+    <!-- JavaScript -->
+    <script src="graph-plotter.js"></script>
+
+</body>
+</html>

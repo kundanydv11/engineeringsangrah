@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Engineering Sangrah</title>
+
+    <!-- Connect CSS -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Icons -->
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header class="header">
+
+        <div class="top-header">
+
+            <a href="#" class="brand">
+                <img src="ES.jpeg" alt="Engineering Sutra Logo">
+
+                <span class="brand-divider"></span>
+
+                <h2>Engineering <span>Sangrah</span></h2>
+            </a>
+
+            <div class="search-box">
+                <i class="fa-solid fa-magnifying-glass"></i>
+
+                <input
+                    type="search"
+                    id="site-search"
+                    placeholder="Search for tools"
+                    aria-label="Search for subjects, chapters, and notes"
+                    autocomplete="off">
+
+                    <div id="search-results" class="search-results" hidden></div>
+            </div>
+
+        </div>
+
+        <!-- NAVIGATION -->
+        <nav class="navbar">
+
+            <a href="#" class="nav-link"
+                onclick="showHome();return false;">
+                <i class="fa-solid fa-house"></i>
+                <span>Home</span>
+            </a>
+
+            <a href="#" class="nav-link"
+             onclick="showSemesters();return false;">
+                <i class="fa-solid fa-graduation-cap"></i>
+                <span>Semesters</span>
+            </a>
+
+            <a href="https://ioe.tu.edu.np/pages/civil-engineering-curriculum-structure-2583" class="nav-link">
+                <i class="fa-solid fa-book-open"></i>
+                <span>Syllabus</span>
+            </a>
+            
+
+            <a href="#" class="nav-link"
+            onclick="showTool(); return false;">
+                 <i class="fa-solid fa-screwdriver-wrench"></i>
+                 <span>Tools</span>
+            </a>
+
+            <a href="#" class="nav-link"
+             onclick="showAbout();return false;">
+                <i class="fa-regular fa-circle-question"></i>
+                <span>About</span>
+            </a>
+
+            <a href="#" class="nav-link"
+            onclick="showContact();return false;">
+                <i class="fa-regular fa-envelope"></i>
+                <span>Contact</span>
+            </a>
+
+        </nav>
+
+   
+
+    </header>
+    <header class="fheader">
+
+    </header>
+
+
+    <!-- MAIN CONTENT -->
+    <main id="page-content">
+
+    <submain class="hero">
+
+        <section class="hero-content">
+
+            <p class="welcome-text">Welcome to</p>
+
+            <h1>
+                Engineering<br>
+                <span>Sangrah</span>
+            </h1>
+            <div class="title-underline"></div>
+
+            
+            <div class="quote">
+
+                <p>
+                    The greatest privilege is not just to learn —
+                    <br>
+                    but to help others learn.
+                </p>
+            </div>
+
+            <p class="description">
+                Engineering Sangrah is your complete learning companion
+                for engineering students. We provide well-organized
+                notes, formulas, solved numericals, important questions,
+                and useful tools — all in one place.
+            </p>
+
+            <a href="#" class="explore-button"
+            onclick="showSemesters();return false;">
+                <i class="fa-solid fa-book-open"></i>
+                <span>Explore Semesters</span>
+                <i class="fa-solid fa-arrow-right arrow"></i>
+            </a>
+
+        </section>
+    </submain>
+
+    </main>
+
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <p>
+            © 2026 <strong>Engineering Sangrah.</strong>
+            All rights reserved.
+        </p>
+    </footer>
+    <script src="script.js"></script>
+    </body>
+</html>

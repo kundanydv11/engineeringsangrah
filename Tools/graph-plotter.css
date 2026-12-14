@@ -1,0 +1,734 @@
+/* =========================
+   GENERAL SETTINGS
+========================= */
+
+:root {
+    --primary: #173a63;
+    --primary-light: #e8f2fc;
+    --accent: #3285c7;
+    --background: #f4f8fc;
+    --white: #ffffff;
+    --text: #172b42;
+    --muted: #6b7e91;
+    --border: #dce5ee;
+    --radius: 12px;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: var(--background);
+    color: var(--text);
+    line-height: 1.5;
+}
+
+.container {
+    width: min(1200px, 94%);
+    margin: auto;
+}
+
+
+/* =========================
+   HEADER
+========================= */
+
+.header {
+    background: var(--primary);
+    color: var(--white);
+    padding: 18px 0;
+}
+
+.header-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+}
+
+.logo {
+    font-size: 23px;
+    font-weight: 800;
+    color: var(--white);
+    text-decoration: none;
+}
+
+.logo span {
+    color: #9fd4ff;
+}
+
+.header-tagline {
+    font-size: 13px;
+    opacity: 0.85;
+}
+
+
+/* =========================
+   INTRODUCTION
+========================= */
+
+.intro {
+    background: var(--primary-light);
+    padding: 38px;
+    border-radius: 18px;
+    margin: 30px 0;
+}
+
+.eyebrow {
+    color: var(--accent);
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+}
+
+.intro h1 {
+    font-size: clamp(30px, 5vw, 42px);
+    margin: 8px 0;
+    color: var(--primary);
+}
+
+.intro p {
+    max-width: 650px;
+    color: #536b82;
+    font-size: 15px;
+}
+
+
+/* =========================
+   MAIN WORKSPACE
+========================= */
+
+.workspace {
+    display: grid;
+    grid-template-columns: 350px minmax(0, 1fr);
+    gap: 22px;
+    align-items: start;
+}
+
+.control-panel,
+.graph-panel {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 22px;
+}
+
+.panel-heading {
+    margin-bottom: 22px;
+}
+
+.panel-heading h2,
+.graph-header h2 {
+    color: var(--primary);
+    font-size: 21px;
+}
+
+.panel-heading p,
+.graph-header p {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+
+/* =========================
+   INPUT SECTIONS
+========================= */
+
+.input-section {
+    border-top: 1px solid var(--border);
+    padding-top: 20px;
+    margin-top: 22px;
+}
+
+.input-section h3 {
+    font-size: 16px;
+    color: var(--primary);
+    margin-bottom: 5px;
+}
+
+.section-description {
+    color: var(--muted);
+    font-size: 12px;
+    margin-bottom: 15px;
+}
+
+.form-group {
+    margin-bottom: 15px;
+}
+
+.form-group label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 7px;
+}
+
+input,
+select {
+    width: 100%;
+    padding: 11px 12px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--white);
+    color: var(--text);
+    font-size: 14px;
+    outline: none;
+}
+
+input:focus,
+select:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(50, 133, 199, 0.1);
+}
+
+
+/* =========================
+   MODE SELECTOR
+========================= */
+
+.mode-options {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-top: 8px;
+}
+
+.mode-btn {
+    padding: 11px 8px;
+    border: 1px solid var(--border);
+    background: var(--white);
+    border-radius: 8px;
+    color: var(--text);
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.mode-btn.active {
+    background: var(--primary);
+    color: var(--white);
+    border-color: var(--primary);
+}
+
+
+/* =========================
+   BUTTONS
+========================= */
+
+button {
+    font-family: inherit;
+    font-size: 13px;
+}
+
+.primary-btn,
+.secondary-btn,
+.outline-btn {
+    padding: 11px 14px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: 0.2s ease;
+}
+
+.primary-btn {
+    background: var(--primary);
+    color: var(--white);
+    border: 1px solid var(--primary);
+}
+
+.primary-btn:hover {
+    background: #24517f;
+}
+
+.secondary-btn {
+    background: var(--primary-light);
+    color: var(--primary);
+    border: 1px solid #d1e3f3;
+}
+
+.secondary-btn:hover {
+    background: #d9eafa;
+}
+
+.outline-btn {
+    background: var(--white);
+    color: var(--primary);
+    border: 1px solid var(--border);
+}
+
+.outline-btn:hover {
+    background: var(--background);
+}
+
+.full-width {
+    width: 100%;
+    margin-bottom: 9px;
+}
+
+
+/* =========================
+   EQUATION LIST
+========================= */
+
+.examples {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin-bottom: 15px;
+    align-items: center;
+}
+
+.examples span {
+    width: 100%;
+    font-size: 12px;
+    color: var(--muted);
+}
+
+.examples button {
+    border: 1px solid var(--border);
+    background: var(--background);
+    border-radius: 6px;
+    padding: 6px 9px;
+    color: var(--primary);
+    cursor: pointer;
+}
+
+.equation-list {
+    margin-top: 15px;
+}
+
+.equation-item {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 10px;
+    background: var(--background);
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    margin-bottom: 8px;
+    font-size: 13px;
+}
+
+.equation-item button {
+    margin-left: auto;
+    background: transparent;
+    border: none;
+    font-size: 20px;
+    color: var(--muted);
+    cursor: pointer;
+}
+
+.equation-color {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+}
+
+.blue {
+    background: #3285c7;
+}
+
+.orange {
+    background: #e89a45;
+}
+
+
+/* =========================
+   DATA TABLE
+========================= */
+
+.data-table-wrapper {
+    overflow-x: auto;
+    margin: 10px 0 14px;
+}
+
+.data-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+}
+
+.data-table th {
+    background: var(--primary-light);
+    color: var(--primary);
+    padding: 9px;
+    text-align: left;
+}
+
+.data-table td {
+    padding: 5px;
+    border-bottom: 1px solid var(--border);
+}
+
+.data-table input {
+    min-width: 55px;
+    padding: 8px;
+}
+
+.data-table td button {
+    border: none;
+    background: transparent;
+    color: #d04a4a;
+    cursor: pointer;
+    font-size: 19px;
+}
+
+.data-equation {
+     margin-bottom: 15px;
+}
+
+.data-equation label {
+display: block;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 7px;
+}
+
+.data-equation input {
+     width: 100%;
+    padding: 11px 12px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--white);
+    color: var(--text);
+    font-size: 14px;
+    outline: none;
+}
+
+.data-equation input:focus {
+      border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(50, 133, 199, 0.1);
+}
+
+.data-equation p {
+    margin: 10px 0 0;
+    color: #666;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+
+/* =========================
+   AXIS SETTINGS
+========================= */
+
+.axis-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 12px;
+}
+
+
+/* =========================
+   GRAPH PANEL
+========================= */
+
+.graph-panel {
+    min-width: 0;
+}
+
+.graph-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 18px;
+}
+
+.graph-actions {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.graph-actions button {
+    background: var(--white);
+    color: var(--primary);
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    padding: 8px 10px;
+    cursor: pointer;
+}
+
+.graph-actions button:hover {
+    background: var(--primary-light);
+}
+
+.graph-container {
+    width: 100%;
+    min-height: 430px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--white);
+    overflow: hidden;
+}
+
+#graph {
+    width: 100%;
+    min-height: 430px;
+}
+
+.graph-placeholder {
+    min-height: 430px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 25px;
+}
+
+.graph-icon {
+    font-size: 65px;
+    color: var(--accent);
+    margin-bottom: 10px;
+}
+
+.graph-placeholder h3 {
+    color: var(--primary);
+    margin-bottom: 7px;
+}
+
+.graph-placeholder p {
+    color: var(--muted);
+    font-size: 13px;
+    max-width: 320px;
+}
+
+
+/* =========================
+   GRAPH INFORMATION
+========================= */
+
+.graph-info {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-top: 18px;
+}
+
+.info-card {
+    background: var(--background);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    padding: 13px;
+}
+
+.info-card span {
+    display: block;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.info-card strong {
+    display: block;
+    color: var(--primary);
+    font-size: 17px;
+    margin-top: 4px;
+}
+
+
+/* =========================
+   FEATURES
+========================= */
+
+.features {
+    margin-top: 25px;
+}
+
+.features h3 {
+    font-size: 16px;
+    margin-bottom: 14px;
+    color: var(--primary);
+}
+
+.feature-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.feature-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 13px;
+    background: var(--background);
+    border-radius: 9px;
+}
+
+.feature-item > span {
+    font-size: 23px;
+    color: var(--accent);
+}
+
+.feature-item strong {
+    font-size: 13px;
+}
+
+.feature-item p {
+    font-size: 11px;
+    color: var(--muted);
+}
+
+
+/* =========================
+   APPLICATIONS
+========================= */
+
+.applications {
+    margin: 45px 0;
+}
+
+.section-heading {
+    margin-bottom: 20px;
+}
+
+.section-heading h2 {
+    color: var(--primary);
+    font-size: 23px;
+    margin-bottom: 5px;
+}
+
+.section-heading p {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.application-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+}
+
+.application-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px;
+    transition: 0.2s ease;
+}
+
+.application-card:hover {
+    transform: translateY(-3px);
+    border-color: #a8c9e7;
+}
+
+.application-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    background: var(--primary-light);
+    color: var(--accent);
+    border-radius: 9px;
+    font-size: 22px;
+    margin-bottom: 12px;
+}
+
+.application-card h3 {
+    color: var(--primary);
+    font-size: 15px;
+    margin-bottom: 6px;
+}
+
+.application-card p {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+
+/* =========================
+   FOOTER
+========================= */
+
+footer {
+    background: var(--primary);
+    color: var(--white);
+    text-align: center;
+    padding: 22px 15px;
+    font-size: 13px;
+}
+
+
+/* =========================
+   RESPONSIVE DESIGN
+========================= */
+
+@media (max-width: 950px) {
+
+    .workspace {
+        grid-template-columns: 300px minmax(0, 1fr);
+    }
+
+    .application-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+}
+
+@media (max-width: 750px) {
+
+    .workspace {
+        grid-template-columns: 1fr;
+    }
+
+    .control-panel {
+        order: 1;
+    }
+
+    .graph-panel {
+        order: 2;
+    }
+
+    .graph-container,
+    #graph,
+    .graph-placeholder {
+        min-height: 350px;
+    }
+
+}
+
+@media (max-width: 500px) {
+
+    .header-tagline {
+        display: none;
+    }
+
+    .intro {
+        padding: 25px 20px;
+    }
+    
+
+    .control-panel,
+    .graph-panel {
+        padding: 16px;
+    }
+
+    .application-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .graph-info {
+        gap: 7px;
+    }
+
+    .info-card {
+        padding: 9px;
+    }
+
+    .info-card strong {
+        font-size: 14px;
+    }
+
+    .graph-header {
+        align-items: flex-start;
+    }
+
+}

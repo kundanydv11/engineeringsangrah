@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Economic Analysis Calculator | Engineering Sangrah</title>
+    <link rel="stylesheet" href="EA.css">
+</head>
+
+<body>
+
+<main class="economic-page">
+
+    <section class="economic-heading">
+        <h1>Economic Analysis Calculator</h1>
+        <p>Calculate the optimum percentage of time (x%)</p>
+    </section>
+
+    <section class="economic-card">
+
+        <div class="economic-card-heading">
+            <div class="economic-heading-icon">∑</div>
+            <div>
+                <h2>Economic Data</h2>
+                <p>Enter the required economic parameters</p>
+            </div>
+        </div>
+
+        <div class="economic-form">
+
+            <div class="economic-field">
+                <label for="interestRate">Interest Rate (i)</label>
+                <div class="economic-input-wrap">
+                    <input type="number" id="interestRate"
+                           placeholder="Enter interest rate" step="any">
+                    <span>%</span>
+                </div>
+            </div>
+
+            <div class="economic-field">
+                <label for="energyPrice">Energy Selling Price</label>
+                <div class="economic-input-wrap">
+                    <input type="number" id="energyPrice"
+                           placeholder="Enter energy selling price" step="any">
+                    <span>$/MWh</span>
+                </div>
+            </div>
+
+            <div class="economic-field">
+                <label for="variableCost">Variable Cost (Vc)</label>
+                <div class="economic-input-wrap">
+                    <input type="number" id="variableCost"
+                           placeholder="Enter variable cost" step="any">
+                    <span>$/kW</span>
+                </div>
+            </div>
+
+            <div class="economic-field">
+                <label>Annual O&M Cost</label>
+
+                <div class="economic-radio-group">
+                    <label class="economic-radio">
+                        <input type="radio" name="omType"
+                               value="percentage" checked>
+                        <span class="radio-mark"></span>
+                        Percentage of Vc
+                    </label>
+
+                    <label class="economic-radio">
+                        <input type="radio" name="omType"
+                               value="fixed">
+                        <span class="radio-mark"></span>
+                        Fixed annual amount
+                    </label>
+                </div>
+
+                <div id="omPercentageGroup">
+                    <div class="economic-input-wrap">
+                        <input type="number" id="omPercentage"
+                               placeholder="Enter O&M percentage" step="any">
+                        <span>% of Vc</span>
+                    </div>
+                </div>
+
+                <div id="omFixedGroup" style="display:none;">
+                    <div class="economic-input-wrap">
+                        <input type="number" id="omFixed"
+                               placeholder="Enter fixed annual O&M cost" step="any">
+                        <span>$/kW/year</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="economic-field">
+                <label for="plantLife">Economic Life of Plant (n)</label>
+                <div class="economic-input-wrap">
+                    <input type="number" id="plantLife"
+                           placeholder="Enter economic life" step="1">
+                    <span>Years</span>
+                </div>
+            </div>
+
+        </div>
+
+        <button type="button" id="calculateBtn"
+                class="economic-calculate-btn">
+            <span class="calculate-icon">∑</span>
+            Calculate Optimum Percentage
+            <span class="calculate-arrow">→</span>
+        </button>
+
+    </section>
+
+</main>
+
+<script src="EA.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,2579 @@
+/* =========================================
+   HYDROPOWER DESIGN & ENERGY CALCULATOR
+   Premium Navy Blue 3D Design
+========================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: #ffffff;
+    color: #10254a;
+    line-height: 1.6;
+}
+
+.hydro-container {
+    width: 100%;
+    max-width: 1050px;
+    margin: 0 auto;
+    padding: 45px 25px 70px;
+}
+
+
+/* =========================================
+   HEADER
+========================================= */
+
+.hydro-header {
+    text-align: center;
+    margin-bottom: 42px;
+}
+
+.hydro-header h1 {
+    font-size: 32px;
+    font-weight: 800;
+    color: #0b1f4d;
+    letter-spacing: -0.7px;
+    line-height: 1.3;
+}
+
+.hydro-header p {
+    color: #64748b;
+    font-size: 15px;
+    margin-top: 10px;
+}
+
+
+/* =========================================
+   MAIN SECTIONS
+========================================= */
+
+.hydro-section {
+    background: #ffffff;
+    border: 1px solid #dce6f5;
+    border-radius: 16px;
+    padding: 25px;
+    margin-bottom: 24px;
+
+    box-shadow:
+        0 5px 0 #e3ebf7,
+        0 10px 22px rgba(11, 31, 77, 0.07);
+
+    transition: 0.25s ease;
+}
+
+.hydro-section:hover {
+    transform: translateY(-2px);
+
+    box-shadow:
+        0 7px 0 #e3ebf7,
+        0 14px 28px rgba(11, 31, 77, 0.10);
+}
+
+
+/* =========================================
+   SECTION HEADING
+========================================= */
+
+.hydro-section-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 22px;
+}
+
+.hydro-section-heading h2 {
+    font-size: 20px;
+    font-weight: 750;
+    color: #0b1f4d;
+    position: relative;
+    padding-left: 14px;
+}
+
+.hydro-section-heading h2::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 4px;
+    bottom: 4px;
+    width: 4px;
+    border-radius: 5px;
+    background: #146df5;
+}
+
+
+/* =========================================
+   SHOW / HIDE BUTTON
+========================================= */
+
+.toggle-monthly-btn {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+
+    padding: 9px 17px;
+    border: 1px solid #b9d1f7;
+    border-radius: 9px;
+
+    background: linear-gradient(
+        145deg,
+        #ffffff,
+        #edf4ff
+    );
+
+    color: #1255b5;
+    font-size: 13px;
+    font-weight: 750;
+
+    cursor: pointer;
+
+    box-shadow:
+        0 3px 0 #d4e3f8,
+        0 5px 10px rgba(11, 31, 77, 0.08);
+
+    transition: 0.2s ease;
+}
+
+.toggle-monthly-btn:hover {
+    background: #e5efff;
+    transform: translateY(-2px);
+}
+
+.toggle-monthly-btn:active {
+    transform: translateY(1px);
+    box-shadow: 0 1px 0 #d4e3f8;
+}
+
+
+/* =========================================
+   MONTHLY DATA
+========================================= */
+
+.monthly-data-content {
+    margin-top: 12px;
+}
+
+.section-description {
+    font-size: 13px;
+    color: #718096;
+    margin-bottom: 15px;
+}
+
+.monthly-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+    border-radius: 11px;
+    border: 1px solid #dce6f5;
+}
+
+.monthly-discharge-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 300px;
+}
+
+.monthly-discharge-table th {
+    background: #0b1f4d;
+    color: #ffffff;
+    padding: 13px 16px;
+    font-size: 13px;
+    font-weight: 700;
+    text-align: left;
+}
+
+.monthly-discharge-table td {
+    padding: 9px 16px;
+    border-bottom: 1px solid #e9eef6;
+    font-size: 14px;
+    color: #243b60;
+    background: #ffffff;
+}
+
+.monthly-discharge-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.monthly-discharge-table tbody tr:hover td {
+    background: #f3f7ff;
+}
+
+.monthly-discharge-table td:first-child {
+    font-weight: 650;
+    width: 40%;
+}
+
+.monthly-discharge-table input {
+    width: 100%;
+    min-width: 100px;
+    padding: 9px 11px;
+
+    border: 1px solid #d4e0f1;
+    border-radius: 7px;
+
+    background: #f9fbff;
+    color: #0b1f4d;
+
+    font-size: 14px;
+    outline: none;
+
+    transition: 0.2s ease;
+}
+
+.monthly-discharge-table input:focus {
+    border-color: #146df5;
+    background: #ffffff;
+
+    box-shadow:
+        0 0 0 3px rgba(20, 109, 245, 0.12);
+}
+
+
+/* =========================================
+   INPUT GROUPS
+========================================= */
+
+.input-group {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    margin-bottom: 20px;
+}
+
+.input-group:last-child {
+    margin-bottom: 0;
+}
+
+.input-group label {
+    font-size: 14px;
+    font-weight: 700;
+    color: #18345e;
+}
+
+.input-group label span {
+    color: #718096;
+    font-weight: 500;
+}
+
+.input-group input,
+.input-group select {
+    width: 100%;
+    height: 49px;
+    padding: 0 14px;
+
+    border: 1px solid #d5e1f1;
+    border-radius: 9px;
+
+    background: linear-gradient(
+        145deg,
+        #ffffff,
+        #f7faff
+    );
+
+    color: #10254a;
+    font-size: 14px;
+    font-family: inherit;
+
+    outline: none;
+
+    box-shadow:
+        0 3px 0 #e5edf8,
+        0 5px 10px rgba(11, 31, 77, 0.04);
+
+    transition: 0.2s ease;
+}
+
+.input-group input:focus,
+.input-group select:focus {
+    border-color: #146df5;
+    background: #ffffff;
+
+    box-shadow:
+        0 0 0 3px rgba(20, 109, 245, 0.11),
+        0 3px 0 #d9e8ff;
+}
+
+.input-group input::placeholder {
+    color: #9aa9bd;
+}
+
+
+/* =========================================
+   COMPONENT EFFICIENCIES
+========================================= */
+
+#componentEfficiencySection {
+    margin-top: 18px;
+    padding: 20px;
+
+    background: #f7faff;
+    border: 1px solid #e0eafa;
+    border-radius: 12px;
+
+    box-shadow:
+        inset 0 2px 5px rgba(11, 31, 77, 0.03);
+}
+
+#componentEfficiencySection .input-group {
+    margin-bottom: 20px;
+}
+
+#componentEfficiencySection .input-group:last-child {
+    margin-bottom: 0;
+}
+
+
+/* =========================================
+   CALCULATE BUTTON
+========================================= */
+
+.hydro-calculate-section {
+    margin: 30px 0;
+}
+
+.hydro-calculate-btn {
+    width: 100%;
+    min-height: 56px;
+
+    border: none;
+    border-radius: 11px;
+
+    background: linear-gradient(
+        135deg,
+        #0b1f4d,
+        #146df5
+    );
+
+    color: #ffffff;
+    font-size: 16px;
+    font-weight: 750;
+    letter-spacing: 0.3px;
+
+    cursor: pointer;
+
+    box-shadow:
+        0 5px 0 #09183b,
+        0 10px 20px rgba(11, 31, 77, 0.18);
+
+    transition: 0.2s ease;
+}
+
+.hydro-calculate-btn:hover {
+    transform: translateY(-3px);
+
+    box-shadow:
+        0 8px 0 #09183b,
+        0 14px 24px rgba(11, 31, 77, 0.20);
+}
+
+.hydro-calculate-btn:active {
+    transform: translateY(3px);
+
+    box-shadow:
+        0 2px 0 #09183b,
+        0 4px 10px rgba(11, 31, 77, 0.12);
+}
+
+
+/* =========================================
+   RESULTS
+========================================= */
+
+#hydroResults {
+    margin-top: 30px;
+}
+
+#fdcResult {
+    min-height: 100px;
+}
+
+
+/* =========================================
+   RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 600px) {
+
+    .hydro-container {
+        padding: 28px 14px 45px;
+    }
+
+    .hydro-header {
+        margin-bottom: 28px;
+    }
+
+    .hydro-header h1 {
+        font-size: 24px;
+    }
+
+    .hydro-header p {
+        font-size: 13px;
+    }
+
+    .hydro-section {
+        padding: 18px 14px;
+        border-radius: 13px;
+        margin-bottom: 19px;
+    }
+
+    .hydro-section-heading {
+        gap: 8px;
+        margin-bottom: 18px;
+    }
+
+    .hydro-section-heading h2 {
+        font-size: 16px;
+    }
+
+    .toggle-monthly-btn {
+        padding: 8px 12px;
+        font-size: 12px;
+        white-space: nowrap;
+    }
+
+    .monthly-discharge-table th,
+    .monthly-discharge-table td {
+        padding: 10px 11px;
+        font-size: 12px;
+    }
+
+    .monthly-discharge-table input {
+        min-width: 90px;
+        padding: 8px;
+        font-size: 13px;
+    }
+
+    .input-group label {
+        font-size: 13px;
+    }
+
+    .input-group input,
+    .input-group select {
+        height: 46px;
+        font-size: 13px;
+    }
+
+    #componentEfficiencySection {
+        padding: 14px;
+    }
+
+    .hydro-calculate-btn {
+        min-height: 52px;
+        font-size: 15px;
+    }
+}
+
+
+/* =====================================
+   RESPONSIVE FDC TABLE
+===================================== */
+
+.fdc-table-wrapper {
+    width: 100%;
+    max-width: 100%;
+    margin-top: 20px;
+    overflow: hidden;
+    border: 1px solid #cbd3dd;
+    border-radius: 5px;
+    background: #ffffff;
+}
+
+.fdc-table {
+    width: 100%;
+    max-width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+    font-size: 13px;
+    color: #27364b;
+}
+
+/* Column widths */
+.fdc-table th:nth-child(1),
+.fdc-table td:nth-child(1) {
+    width: 15%;
+}
+
+.fdc-table th:nth-child(2),
+.fdc-table td:nth-child(2) {
+    width: 21%;
+}
+
+.fdc-table th:nth-child(3),
+.fdc-table td:nth-child(3) {
+    width: 21%;
+}
+
+.fdc-table th:nth-child(4),
+.fdc-table td:nth-child(4) {
+    width: 12%;
+}
+
+.fdc-table th:nth-child(5),
+.fdc-table td:nth-child(5) {
+    width: 31%;
+}
+
+/* Header */
+.fdc-table thead th {
+    background: #e5ebf2;
+    color: #24364f;
+    font-weight: 700;
+    padding: 12px 4px;
+    border: 1px solid #c5ced9;
+    text-align: center;
+    overflow-wrap: anywhere;
+    line-height: 1.4;
+}
+
+/* Data cells */
+.fdc-table tbody td {
+    padding: 10px 3px;
+    border: 1px solid #d1d8e1;
+    text-align: center;
+    overflow-wrap: anywhere;
+    line-height: 1.4;
+    background: #ffffff;
+}
+
+/* Alternate rows */
+.fdc-table tbody tr:nth-child(even) td {
+    background: #f8fafc;
+}
+
+/* Total row */
+.fdc-table tbody .fdc-total-row td {
+    background: #eaf0f7;
+    font-weight: 700;
+    border-top: 2px solid #aebdce;
+    color: #18345b;
+}
+
+/* Mobile screen */
+@media (max-width: 600px) {
+
+    .fdc-table {
+        font-size: 9px;
+    }
+
+    .fdc-table thead th {
+        padding: 8px 2px;
+        line-height: 1.35;
+    }
+
+    .fdc-table tbody td {
+        padding: 8px 2px;
+        line-height: 1.3;
+    }
+}
+
+
+
+/* =========================================
+   PART 5: DISCHARGE & PERCENTAGE OF TIME
+========================================= */
+
+.hydro-calculation-section {
+    background: linear-gradient(145deg, #ffffff, #f7faff);
+    border: 1px solid #d7e4f5;
+    border-radius: 17px;
+    padding: 26px;
+    margin: 28px 0;
+
+    box-shadow:
+        0 5px 0 #e2ebf8,
+        0 12px 26px rgba(11, 31, 77, 0.08);
+}
+
+.hydro-calculation-section > h2 {
+    font-size: 21px;
+    font-weight: 800;
+    color: #0b1f4d;
+    padding-left: 14px;
+    border-left: 4px solid #146df5;
+    margin-bottom: 10px;
+}
+
+.hydro-calculation-section .section-description {
+    font-size: 13px;
+    color: #718096;
+    margin-bottom: 24px;
+}
+
+/* Calculation mode */
+
+.calculation-mode {
+    margin-bottom: 22px;
+}
+
+.calculation-mode label,
+.discharge-input-section label {
+    display: block;
+    font-size: 14px;
+    font-weight: 750;
+    color: #18345e;
+    margin-bottom: 9px;
+}
+
+.calculation-mode select {
+    width: 100%;
+    min-height: 50px;
+    padding: 0 14px;
+    border: 1px solid #d5e1f1;
+    border-radius: 9px;
+    background: #ffffff;
+    color: #10254a;
+    font-size: 14px;
+    font-family: inherit;
+    outline: none;
+
+    box-shadow:
+        0 3px 0 #e5edf8,
+        0 5px 10px rgba(11, 31, 77, 0.04);
+}
+
+.calculation-mode select:focus {
+    border-color: #146df5;
+    box-shadow: 0 0 0 3px rgba(20, 109, 245, 0.11);
+}
+
+/* Input area */
+
+.discharge-input-section {
+    padding: 21px;
+    border: 1px solid #dce7f6;
+    border-radius: 13px;
+    background: linear-gradient(145deg, #f5f9ff, #ffffff);
+
+    box-shadow:
+        inset 0 2px 5px rgba(11, 31, 77, 0.025),
+        0 3px 0 #e7eef8;
+}
+
+.discharge-input-section > div {
+    margin-bottom: 19px;
+}
+
+.discharge-input-section input {
+    width: 100%;
+    height: 49px;
+    padding: 0 14px;
+    border: 1px solid #d5e1f1;
+    border-radius: 9px;
+    background: #ffffff;
+    color: #10254a;
+    font-size: 14px;
+    font-family: inherit;
+    outline: none;
+
+    box-shadow: 0 3px 0 #e5edf8;
+    transition: 0.2s ease;
+}
+
+.discharge-input-section input:focus {
+    border-color: #146df5;
+    box-shadow:
+        0 0 0 3px rgba(20, 109, 245, 0.11),
+        0 3px 0 #d9e8ff;
+}
+
+.discharge-input-section input::placeholder {
+    color: #9aa9bd;
+}
+
+/* Calculate button */
+
+#calculateDischarge {
+    width: 100%;
+    min-height: 51px;
+    border: none;
+    border-radius: 9px;
+
+    background: linear-gradient(135deg, #0b1f4d, #146df5);
+    color: #ffffff;
+
+    font-size: 15px;
+    font-weight: 750;
+    font-family: inherit;
+    cursor: pointer;
+
+    box-shadow:
+        0 4px 0 #09183b,
+        0 8px 15px rgba(11, 31, 77, 0.16);
+
+    transition: 0.2s ease;
+}
+
+#calculateDischarge:hover {
+    transform: translateY(-2px);
+    box-shadow:
+        0 6px 0 #09183b,
+        0 11px 20px rgba(11, 31, 77, 0.19);
+}
+
+#calculateDischarge:active {
+    transform: translateY(2px);
+    box-shadow: 0 2px 0 #09183b;
+}
+
+/* Step-by-step solution */
+
+#dischargeSolution {
+    margin-top: 27px;
+    padding: 23px;
+    background: #ffffff;
+    border: 1px solid #dce6f5;
+    border-radius: 13px;
+
+    box-shadow:
+        0 4px 0 #e5edf8,
+        0 9px 18px rgba(11, 31, 77, 0.06);
+}
+
+.solution-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding-bottom: 16px;
+    margin-bottom: 19px;
+    border-bottom: 1px solid #e3eaf4;
+}
+
+.solution-heading h3 {
+    font-size: 17px;
+    font-weight: 800;
+    color: #0b1f4d;
+}
+
+.solved-label {
+    padding: 5px 12px;
+    border-radius: 20px;
+    background: #e8f7ee;
+    border: 1px solid #b8e3c7;
+    color: #21834a;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.4px;
+    white-space: nowrap;
+}
+
+/* Individual solution paragraphs */
+
+#dischargeSteps p {
+    color: #344761;
+    font-size: 14px;
+    line-height: 1.8;
+    margin-bottom: 11px;
+    overflow-wrap: anywhere;
+}
+
+#dischargeSteps p strong {
+    color: #0b1f4d;
+    font-weight: 750;
+}
+
+#dischargeSteps p:has(strong) {
+    margin-top: 19px;
+}
+
+#dischargeSteps p:first-child {
+    margin-top: 0;
+}
+
+#dischargeSteps p:last-child {
+    margin-bottom: 0;
+}
+
+/* Mobile responsive design */
+
+@media (max-width: 600px) {
+
+    .hydro-calculation-section {
+        padding: 18px 14px;
+        margin: 21px 0;
+        border-radius: 13px;
+    }
+
+    .hydro-calculation-section > h2 {
+        font-size: 17px;
+    }
+
+    .hydro-calculation-section .section-description {
+        font-size: 12px;
+    }
+
+    .calculation-mode label,
+    .discharge-input-section label {
+        font-size: 13px;
+    }
+
+    .calculation-mode select {
+        min-height: 46px;
+        font-size: 13px;
+    }
+
+    .discharge-input-section {
+        padding: 15px 12px;
+    }
+
+    .discharge-input-section input {
+        height: 46px;
+        font-size: 13px;
+    }
+
+    #calculateDischarge {
+        min-height: 49px;
+        font-size: 14px;
+    }
+
+    #dischargeSolution {
+        padding: 17px 13px;
+        margin-top: 21px;
+    }
+
+    .solution-heading h3 {
+        font-size: 15px;
+    }
+
+    #dischargeSteps p {
+        font-size: 12px;
+        line-height: 1.75;
+    }
+
+}
+
+
+/* =========================================
+   PART 5: ANSWER BOX
+========================================= */
+
+#dischargeAnswerBox {
+    margin-top: 25px;
+    padding: 20px;
+    border: 1px solid #bcd4f7;
+    border-radius: 13px;
+    background: linear-gradient(145deg, #ffffff, #edf4ff);
+
+    box-shadow:
+        0 5px 0 #dce8f8,
+        0 10px 20px rgba(11, 31, 77, 0.08);
+}
+
+.answer-box-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 12px;
+    border-bottom: 1px solid #dce6f5;
+
+    color: #315b91;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.answer-check {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 25px;
+    height: 25px;
+    border-radius: 50%;
+    background: #e5efff;
+    color: #146df5;
+    font-size: 15px;
+}
+
+.answer-content {
+    padding-top: 16px;
+}
+
+.answer-content p {
+    color: #64748b;
+    font-size: 13px;
+    font-weight: 650;
+    margin-bottom: 5px;
+}
+
+.answer-content div {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 9px;
+}
+
+.answer-content strong {
+    color: #0b1f4d;
+    font-size: 32px;
+    font-weight: 850;
+    line-height: 1.3;
+    overflow-wrap: anywhere;
+}
+
+.answer-content div span {
+    color: #146df5;
+    font-size: 15px;
+    font-weight: 750;
+}
+
+
+/* =========================================
+   SHOW / HIDE SOLUTION
+========================================= */
+
+.solution-toggle-section {
+    margin-top: 20px;
+}
+
+#toggleDischargeSolution {
+    width: 100%;
+    min-height: 49px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+
+    border: 1px solid #c6d9f5;
+    border-radius: 9px;
+
+    background: linear-gradient(145deg, #ffffff, #edf4ff);
+    color: #1255b5;
+
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 750;
+
+    cursor: pointer;
+
+    box-shadow:
+        0 3px 0 #d4e3f8,
+        0 5px 12px rgba(11, 31, 77, 0.06);
+
+    transition: 0.2s ease;
+}
+
+#toggleDischargeSolution:hover {
+    background: #e5efff;
+    transform: translateY(-2px);
+}
+
+#toggleDischargeSolution:active {
+    transform: translateY(1px);
+}
+
+
+/* =========================================
+   SOLUTION CONTENT
+========================================= */
+
+#dischargeSolution {
+    margin-top: 17px;
+    padding: 22px;
+    border: 1px solid #dce6f5;
+    border-radius: 12px;
+    background: #ffffff;
+
+    box-shadow:
+        0 4px 0 #e5edf8,
+        0 8px 18px rgba(11, 31, 77, 0.06);
+}
+
+.solution-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+
+    padding-bottom: 15px;
+    margin-bottom: 17px;
+    border-bottom: 1px solid #e3eaf4;
+}
+
+.solution-heading h3 {
+    color: #0b1f4d;
+    font-size: 17px;
+    font-weight: 800;
+}
+
+.solved-label {
+    padding: 5px 12px;
+    border-radius: 20px;
+    background: #e8f7ee;
+    border: 1px solid #b8e3c7;
+    color: #21834a;
+    font-size: 11px;
+    font-weight: 800;
+    white-space: nowrap;
+}
+
+#dischargeSteps p {
+    color: #344761;
+    font-size: 14px;
+    line-height: 1.8;
+    margin-bottom: 11px;
+    overflow-wrap: anywhere;
+}
+
+#dischargeSteps p strong {
+    color: #0b1f4d;
+    font-weight: 750;
+}
+
+#dischargeSteps p:has(strong) {
+    margin-top: 19px;
+}
+
+#dischargeSteps p:first-child {
+    margin-top: 0;
+}
+
+#dischargeSteps p:last-child {
+    margin-bottom: 0;
+}
+
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+
+    #dischargeAnswerBox {
+        padding: 17px;
+        margin-top: 20px;
+    }
+
+    .answer-content strong {
+        font-size: 28px;
+    }
+
+    .answer-content p {
+        font-size: 12px;
+    }
+
+    .answer-content div span {
+        font-size: 13px;
+    }
+
+    #toggleDischargeSolution {
+        min-height: 46px;
+        font-size: 13px;
+    }
+
+    #dischargeSolution {
+        padding: 16px 13px;
+    }
+
+    .solution-heading h3 {
+        font-size: 15px;
+    }
+
+    #dischargeSteps p {
+        font-size: 12px;
+        line-height: 1.75;
+    }
+
+}
+
+/* =====================================
+   DESIGN DISCHARGE CALCULATION
+===================================== */
+
+.design-discharge-note {
+    margin: 15px 0 22px;
+    padding: 15px 17px;
+    background: #f0f6ff;
+    border-left: 4px solid #146df5;
+    border-radius: 7px;
+    color: #405675;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+#designDischargeMode {
+    width: 100%;
+    min-height: 48px;
+    padding: 12px 14px;
+    border: 1px solid #cbdaf0;
+    border-radius: 9px;
+    background: #fff;
+    color: #0b1f4d;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    outline: none;
+    box-shadow: 0 3px 0 #e1eaf7;
+}
+
+#designDischargeMode:focus {
+    border-color: #146df5;
+    box-shadow: 0 0 0 3px rgba(20, 109, 245, 0.10);
+}
+
+#directDesignDischarge,
+#fdcDesignDischarge {
+    margin-top: 18px;
+}
+
+#directDesignQ,
+#optimumPercentage {
+    width: 100%;
+    min-height: 48px;
+    padding: 12px 14px;
+    border: 1px solid #cbdaf0;
+    border-radius: 9px;
+    background: #fff;
+    color: #0b1f4d;
+    font-family: inherit;
+    font-size: 14px;
+    outline: none;
+    box-shadow: 0 3px 0 #e1eaf7;
+}
+
+#directDesignQ:focus,
+#optimumPercentage:focus {
+    border-color: #146df5;
+    box-shadow: 0 0 0 3px rgba(20, 109, 245, 0.10);
+}
+
+#directDesignDischarge small {
+    display: block;
+    margin-top: 7px;
+    color: #718096;
+    font-size: 12px;
+}
+
+/* CALCULATE BUTTON */
+
+#calculateDesignDischarge {
+    width: 100%;
+    min-height: 50px;
+    margin-top: 22px;
+    border: none;
+    border-radius: 9px;
+    background: linear-gradient(145deg, #146df5, #0b4fbd);
+    color: #fff;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 750;
+    cursor: pointer;
+    box-shadow: 0 4px 0 #083b91,
+                0 8px 16px rgba(11, 79, 189, 0.18);
+    transition: 0.2s ease;
+}
+
+#calculateDesignDischarge:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 0 #083b91,
+                0 11px 18px rgba(11, 79, 189, 0.2);
+}
+
+#calculateDesignDischarge:active {
+    transform: translateY(2px);
+    box-shadow: 0 2px 0 #083b91;
+}
+
+/* ANSWER BOX */
+
+#designDischargeAnswer {
+    margin-top: 25px;
+    padding: 20px;
+    border: 1px solid #bcd4f7;
+    border-radius: 13px;
+    background: linear-gradient(145deg, #fff, #edf4ff);
+    box-shadow: 0 5px 0 #dce8f8,
+                0 10px 20px rgba(11, 31, 77, 0.08);
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+
+    .design-discharge-note {
+        padding: 13px;
+        font-size: 12px;
+    }
+
+    #designDischargeMode,
+    #directDesignQ,
+    #optimumPercentage {
+        font-size: 13px;
+    }
+
+    #calculateDesignDischarge {
+        min-height: 47px;
+        font-size: 13px;
+    }
+
+    #designDischargeAnswer {
+        padding: 17px;
+    }
+}
+
+
+
+/* DESIGN DISCHARGE SOLUTION */
+/* Reuse existing FDC solution design */
+
+#toggleDesignSolution {
+    width: 100%;
+    min-height: 49px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    border: 1px solid #c6d9f5;
+    border-radius: 9px;
+    background: linear-gradient(145deg, #fff, #edf4ff);
+    color: #1255b5;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 750;
+    cursor: pointer;
+    box-shadow: 0 3px 0 #d4e3f8,
+                0 5px 12px rgba(11,31,77,.06);
+    transition: .2s ease;
+}
+
+#toggleDesignSolution:hover {
+    background: #e5efff;
+    transform: translateY(-2px);
+}
+
+#designDischargeSolution {
+    margin-top: 17px;
+    padding: 22px;
+    border: 1px solid #dce6f5;
+    border-radius: 12px;
+    background: #fff;
+    box-shadow: 0 4px 0 #e5edf8,
+                0 8px 18px rgba(11,31,77,.06);
+}
+
+#designDischargeSteps p {
+    color: #344761;
+    font-size: 14px;
+    line-height: 1.8;
+    margin-bottom: 11px;
+    overflow-wrap: anywhere;
+}
+
+#designDischargeSteps p strong {
+    color: #0b1f4d;
+    font-weight: 750;
+}
+
+@media (max-width: 600px) {
+    #toggleDesignSolution {
+        min-height: 46px;
+        font-size: 13px;
+    }
+
+    #designDischargeSolution {
+        padding: 16px 13px;
+    }
+
+    #designDischargeSteps p {
+        font-size: 12px;
+        line-height: 1.75;
+    }
+}
+
+/* ==========================================
+   FDC GRAPH - CANVAS DESIGN
+========================================== */
+
+.fdc-graph-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px 20px;
+    margin: 20px 0;
+    padding: 15px;
+    border: 1px solid #dce7f6;
+    border-radius: 10px;
+    background: linear-gradient(145deg, #fff, #f3f7ff);
+    box-shadow: 0 3px 0 #e4ecf8;
+}
+
+.fdc-graph-legend div {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #344761;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.legend-line {
+    width: 25px;
+    height: 4px;
+    display: inline-block;
+    border-radius: 5px;
+}
+
+.fdc-blue {
+    background: #0871cf;
+}
+
+.fdc-orange {
+    background: #f59e0b;
+}
+
+.fdc-red {
+    background: #e53935;
+}
+
+/* GRAPH CONTAINER */
+
+.fdc-graph-container {
+    position: relative;
+    width: 100%;
+    min-height: 390px;
+    padding: 12px;
+    border: 1px solid #d3e1f4;
+    border-radius: 13px;
+    background: #ffffff;
+    box-shadow:
+        0 5px 0 #e1eafa,
+        0 10px 22px rgba(11, 31, 77, 0.07);
+}
+
+#fdcChart {
+    display: block;
+    width: 100%;
+    height: 365px;
+    touch-action: pan-y;
+}
+
+/* GRAPH INTERPRETATION */
+
+#fdcGraphInterpretation {
+    margin-top: 20px;
+    padding: 18px;
+    border: 1px solid #cbdcf4;
+    border-radius: 12px;
+    background: linear-gradient(145deg, #fff, #f1f6ff);
+    box-shadow: 0 4px 0 #e1eafa;
+}
+
+#fdcGraphInterpretation h3 {
+    margin-bottom: 12px;
+    color: #0b1f4d;
+    font-size: 16px;
+    font-weight: 800;
+}
+
+#fdcGraphDetails {
+    color: #344761;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+#fdcGraphDetails p {
+    margin-bottom: 8px;
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+
+    .fdc-graph-container {
+        min-height: 320px;
+        padding: 5px;
+    }
+
+    #fdcChart {
+        height: 310px;
+    }
+
+    .fdc-graph-legend {
+        gap: 12px;
+        padding: 12px;
+    }
+
+    .fdc-graph-legend div {
+        font-size: 11px;
+    }
+
+    #fdcGraphInterpretation {
+        padding: 14px;
+    }
+}
+
+
+
+/* ==========================================
+   POWER & ENERGY CALCULATOR
+   PREMIUM NAVY BLUE 3D DESIGN
+========================================== */
+
+
+/* ==========================================
+   INPUT FIELDS
+========================================== */
+
+#capacityDesignQ,
+#capacityNetHead,
+#capacityEfficiency,
+#capacityTurbineEfficiency,
+#capacityGeneratorEfficiency,
+#capacityHydraulicEfficiency,
+#capacityTransformerEfficiency {
+
+    width: 100%;
+    min-height: 49px;
+    padding: 12px 15px;
+
+    border: 1px solid #c8d9f1;
+    border-radius: 10px;
+
+    background: linear-gradient(145deg, #ffffff, #f6f9ff);
+
+    color: #0b1f4d;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+
+    outline: none;
+
+    box-shadow:
+        0 3px 0 #e0eafa,
+        0 5px 12px rgba(11, 31, 77, 0.04);
+
+    transition: all 0.2s ease;
+}
+
+
+/* INPUT FOCUS */
+
+#capacityNetHead:focus,
+#capacityEfficiency:focus,
+#capacityTurbineEfficiency:focus,
+#capacityGeneratorEfficiency:focus,
+#capacityHydraulicEfficiency:focus,
+#capacityTransformerEfficiency:focus {
+
+    border-color: #146df5;
+    background: #ffffff;
+
+    box-shadow:
+        0 0 0 3px rgba(20, 109, 245, 0.10),
+        0 4px 0 #dce9fc;
+
+    transform: translateY(-1px);
+}
+
+
+/* READ ONLY DESIGN DISCHARGE */
+
+#capacityDesignQ {
+
+    background: linear-gradient(145deg, #edf4ff, #ffffff);
+
+    color: #146df5;
+    border-color: #bcd4f7;
+
+    cursor: not-allowed;
+}
+
+
+/* GRAVITY INPUT */
+
+#capacityGravity {
+
+    width: 100%;
+    min-height: 49px;
+    padding: 12px 15px;
+
+    border: 1px solid #d5e2f3;
+    border-radius: 10px;
+
+    background: #f0f5fc;
+
+    color: #315b91;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 750;
+}
+
+
+/* ==========================================
+   EFFICIENCY DROPDOWN
+========================================== */
+
+#capacityEfficiencyMethod {
+
+    width: 100%;
+    min-height: 49px;
+    padding: 12px 15px;
+
+    border: 1px solid #c8d9f1;
+    border-radius: 10px;
+
+    background: linear-gradient(145deg, #ffffff, #f2f7ff);
+
+    color: #0b1f4d;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+
+    outline: none;
+    cursor: pointer;
+
+    box-shadow:
+        0 3px 0 #e0eafa,
+        0 5px 12px rgba(11, 31, 77, 0.04);
+}
+
+#capacityEfficiencyMethod:focus {
+
+    border-color: #146df5;
+
+    box-shadow:
+        0 0 0 3px rgba(20, 109, 245, 0.10);
+}
+
+
+/* ==========================================
+   COMPONENT EFFICIENCY PANEL
+========================================== */
+
+#capacityComponentEfficiency {
+
+    margin-top: 18px;
+    padding: 19px;
+
+    border: 1px solid #d4e2f6;
+    border-radius: 13px;
+
+    background: linear-gradient(145deg, #ffffff, #f4f8ff);
+
+    box-shadow:
+        0 4px 0 #e2ebf8,
+        0 9px 20px rgba(11, 31, 77, 0.05);
+}
+
+#capacityComponentEfficiency .input-group {
+    margin-top: 17px;
+}
+
+#capacityComponentEfficiency .input-group:first-of-type {
+    margin-top: 0;
+}
+
+
+/* ==========================================
+   CALCULATE BUTTON
+========================================== */
+
+#calculateInstalledCapacity {
+
+    width: 100%;
+    min-height: 53px;
+    margin-top: 23px;
+
+    border: 1px solid #287af5;
+    border-radius: 10px;
+
+    background: linear-gradient(145deg, #287cf8, #0750bd);
+
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 800;
+    letter-spacing: 0.3px;
+
+    cursor: pointer;
+
+    box-shadow:
+        0 5px 0 #073b91,
+        0 9px 18px rgba(11, 79, 189, 0.20);
+
+    transition: all 0.2s ease;
+}
+
+#calculateInstalledCapacity:hover {
+
+    transform: translateY(-3px);
+
+    box-shadow:
+        0 8px 0 #073b91,
+        0 13px 22px rgba(11, 79, 189, 0.23);
+}
+
+#calculateInstalledCapacity:active {
+
+    transform: translateY(3px);
+
+    box-shadow:
+        0 2px 0 #073b91,
+        0 4px 9px rgba(11, 79, 189, 0.15);
+}
+
+
+/* ==========================================
+   POWER & ENERGY RESULTS CONTAINER
+========================================== */
+
+#powerEnergyResults {
+
+    margin-top: 30px;
+    padding: 20px;
+
+    border: 1px solid #d1e0f5;
+    border-radius: 14px;
+
+    background: linear-gradient(145deg, #ffffff, #f6f9ff);
+
+    box-shadow:
+        0 5px 0 #e0eafa,
+        0 10px 22px rgba(11, 31, 77, 0.06);
+}
+
+
+/* RESULT SECTION HEADING */
+
+#powerEnergyResults .hydro-section-heading {
+
+    margin-top: 22px;
+    margin-bottom: 15px;
+}
+
+#powerEnergyResults .hydro-section-heading:first-child {
+    margin-top: 0;
+}
+
+
+/* INDIVIDUAL RESULT SECTIONS */
+
+#installedCapacityResult,
+#meanFlowPowerResult,
+#powerEnergyTableResult,
+#firmPowerResult,
+#totalEnergyResult,
+#primaryEnergyResult,
+#secondaryEnergyResult,
+#plantFactorResult,
+#pdcResult {
+
+    margin-top: 18px;
+    padding: 18px;
+
+    border: 1px solid #d4e2f6;
+    border-radius: 12px;
+
+    background: linear-gradient(145deg, #ffffff, #f5f8ff);
+
+    box-shadow:
+        0 4px 0 #e3ebf8,
+        0 7px 16px rgba(11, 31, 77, 0.04);
+}
+
+
+/* RESULT HEADINGS */
+
+#powerEnergyResults h3 {
+
+    margin-bottom: 13px;
+
+    color: #0b1f4d;
+    font-size: 16px;
+    font-weight: 800;
+}
+
+
+/* RESULT TEXT */
+
+#powerEnergyResults p {
+
+    margin-bottom: 9px;
+
+    color: #344761;
+    font-size: 13px;
+    line-height: 1.8;
+
+    overflow-wrap: anywhere;
+}
+
+#powerEnergyResults p strong {
+    color: #0b1f4d;
+    font-weight: 800;
+}
+
+
+/* RESULT HIGHLIGHT */
+
+.power-result-value {
+
+    display: block;
+
+    margin-top: 10px;
+    padding: 13px;
+
+    border: 1px solid #c6dafa;
+    border-radius: 9px;
+
+    background: linear-gradient(145deg, #edf4ff, #ffffff);
+
+    color: #075bc9;
+    font-size: 19px;
+    font-weight: 850;
+}
+
+
+/* ==========================================
+   POWER-ENERGY TABLE
+========================================== */
+
+.power-energy-table-wrapper {
+
+    width: 100%;
+    overflow-x: auto;
+    margin-top: 12px;
+}
+
+.power-energy-table {
+
+    width: 100%;
+    min-width: 650px;
+
+    border-collapse: collapse;
+
+    color: #344761;
+    font-size: 12px;
+}
+
+.power-energy-table th {
+
+    padding: 12px 10px;
+
+    background: #eaf2ff;
+    color: #0b1f4d;
+
+    border: 1px solid #d2e0f3;
+
+    font-weight: 800;
+    text-align: center;
+}
+
+.power-energy-table td {
+
+    padding: 11px 10px;
+
+    border: 1px solid #dce6f3;
+
+    text-align: center;
+    white-space: nowrap;
+}
+
+.power-energy-table tr:nth-child(even) {
+    background: #f6f9ff;
+}
+
+.power-energy-table .power-total-row {
+
+    background: #eaf2ff;
+    color: #0b1f4d;
+    font-weight: 800;
+}
+
+
+/* ==========================================
+   PDC GRAPH CONTAINER
+========================================== */
+
+.pdc-graph-container {
+
+    position: relative;
+
+    width: 100%;
+    min-height: 390px;
+
+    padding: 12px;
+
+    border: 1px solid #d3e1f4;
+    border-radius: 13px;
+
+    background: #ffffff;
+
+    box-shadow:
+        0 5px 0 #e1eafa,
+        0 10px 22px rgba(11, 31, 77, 0.07);
+}
+
+#pdcChart {
+
+    display: block;
+
+    width: 100%;
+    height: 365px;
+}
+
+
+/* ==========================================
+   MOBILE RESPONSIVE
+========================================== */
+
+@media (max-width: 600px) {
+
+    #capacityDesignQ,
+    #capacityNetHead,
+    #capacityEfficiency,
+    #capacityTurbineEfficiency,
+    #capacityGeneratorEfficiency,
+    #capacityHydraulicEfficiency,
+    #capacityTransformerEfficiency,
+    #capacityEfficiencyMethod,
+    #capacityGravity {
+
+        min-height: 46px;
+        font-size: 13px;
+    }
+
+    #capacityComponentEfficiency {
+        padding: 14px;
+    }
+
+    #calculateInstalledCapacity {
+
+        min-height: 49px;
+        font-size: 13px;
+    }
+
+    #powerEnergyResults {
+        padding: 12px;
+    }
+
+    #installedCapacityResult,
+    #meanFlowPowerResult,
+    #powerEnergyTableResult,
+    #firmPowerResult,
+    #totalEnergyResult,
+    #primaryEnergyResult,
+    #secondaryEnergyResult,
+    #plantFactorResult,
+    #pdcResult {
+
+        padding: 14px;
+    }
+
+    #powerEnergyResults h3 {
+        font-size: 14px;
+    }
+
+    #powerEnergyResults p {
+        font-size: 12px;
+    }
+
+    .power-result-value {
+        font-size: 17px;
+    }
+
+    .pdc-graph-container {
+        min-height: 320px;
+        padding: 5px;
+    }
+
+    #pdcChart {
+        height: 310px;
+    }
+
+}
+
+
+/* ==========================================
+   POWER & ENERGY — INDEPENDENT RESULT CARDS
+========================================== */
+
+/* RESULTS WRAPPER — NO OUTER CARD */
+
+#powerEnergyResults {
+    margin-top: 25px;
+    padding: 0;
+    background: transparent;
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+}
+
+/* CALCULATION RESULTS HEADING */
+
+#powerEnergyResults > .hydro-section-heading {
+    margin-bottom: 22px;
+}
+
+/* EACH RESULT — SEPARATE FULL-WIDTH CARD */
+
+#installedCapacityResult,
+#meanFlowPowerResult,
+#powerEnergyTableResult,
+#firmPowerResult,
+#totalEnergyResult,
+#primaryEnergyResult,
+#secondaryEnergyResult,
+#plantFactorResult,
+#pdcResult {
+
+    width: 100%;
+    box-sizing: border-box;
+
+    margin: 0 0 22px;
+    padding: 25px;
+
+    background: #ffffff;
+    border: 1px solid #dce7f5;
+    border-radius: 15px;
+
+    box-shadow:
+        0 5px 15px rgba(16, 45, 90, 0.07),
+        0 2px 4px rgba(16, 45, 90, 0.04);
+}
+
+/* RESULT HEADINGS */
+
+#installedCapacityResult h3,
+#meanFlowPowerResult h3,
+#powerEnergyTableResult h3,
+#firmPowerResult h3,
+#totalEnergyResult h3,
+#primaryEnergyResult h3,
+#secondaryEnergyResult h3,
+#plantFactorResult h3,
+#pdcResult h3 {
+
+    margin: 0 0 20px;
+    color: #0b1f4d;
+    font-size: 20px;
+    font-weight: 750;
+}
+
+/* FINAL ANSWER */
+
+.power-result-value {
+    display: inline-block;
+    margin: 8px 0 16px;
+    padding: 13px 19px;
+
+    color: #146df5;
+    background: #eef5ff;
+    border: 1px solid #d2e3ff;
+    border-radius: 10px;
+
+    font-size: 20px;
+    font-weight: 750;
+    line-height: 1.5;
+}
+
+/* SOLUTION BUTTON */
+
+.power-solution {
+    margin-top: 18px;
+}
+
+.power-solution-toggle {
+    padding: 11px 19px;
+
+    color: #146df5;
+    background: #ffffff;
+    border: 1px solid #bcd4f8;
+    border-radius: 9px;
+
+    font-size: 14px;
+    font-weight: 650;
+    cursor: pointer;
+
+    box-shadow: 0 3px 8px rgba(20, 80, 160, 0.07);
+    transition: 0.25s ease;
+}
+
+.power-solution-toggle:hover {
+    color: #ffffff;
+    background: #146df5;
+    border-color: #146df5;
+}
+
+/* SOLUTION CONTENT */
+
+.power-solution-content {
+    margin-top: 16px;
+    padding: 22px;
+
+    background: #f7faff;
+    border: 1px solid #dce9fa;
+    border-left: 4px solid #146df5;
+    border-radius: 10px;
+
+    color: #263b5d;
+    line-height: 1.8;
+}
+
+.power-solution-content[hidden] {
+    display: none;
+}
+
+.power-solution-content h4 {
+    margin: 0 0 16px;
+    color: #0b1f4d;
+    font-size: 17px;
+}
+
+.power-solution-content p {
+    margin: 10px 0;
+    font-size: 14px;
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+
+    #installedCapacityResult,
+    #meanFlowPowerResult,
+    #powerEnergyTableResult,
+    #firmPowerResult,
+    #totalEnergyResult,
+    #primaryEnergyResult,
+    #secondaryEnergyResult,
+    #plantFactorResult,
+    #pdcResult {
+        padding: 17px;
+        margin-bottom: 17px;
+    }
+
+    .power-result-value {
+        font-size: 17px;
+    }
+
+    .power-solution-content {
+        padding: 14px;
+    }
+}
+
+
+
+/* ==========================================
+   POWER–ENERGY TABLE
+   CLEAN RESPONSIVE DESIGN
+========================================== */
+
+.power-table-wrapper {
+    width: 100%;
+    max-width: 100%;
+    overflow: hidden;
+    margin-top: 18px;
+}
+
+/* MAIN TABLE */
+
+.power-energy-table {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    table-layout: fixed;
+    border-collapse: collapse;
+    background: #ffffff;
+    text-align: center;
+    font-size: 11px;
+}
+
+/* COLUMN WIDTHS */
+
+.power-energy-table th:nth-child(1),
+.power-energy-table td:nth-child(1) {
+    width: 12%;
+}
+
+.power-energy-table th:nth-child(2),
+.power-energy-table td:nth-child(2) {
+    width: 12%;
+}
+
+.power-energy-table th:nth-child(3),
+.power-energy-table td:nth-child(3) {
+    width: 15%;
+}
+
+.power-energy-table th:nth-child(4),
+.power-energy-table td:nth-child(4) {
+    width: 9%;
+}
+
+.power-energy-table th:nth-child(5),
+.power-energy-table td:nth-child(5) {
+    width: 11%;
+}
+
+.power-energy-table th:nth-child(6),
+.power-energy-table td:nth-child(6) {
+    width: 13%;
+}
+
+.power-energy-table th:nth-child(7),
+.power-energy-table td:nth-child(7) {
+    width: 14%;
+}
+
+.power-energy-table th:nth-child(8),
+.power-energy-table td:nth-child(8) {
+    width: 14%;
+}
+
+/* TABLE HEADINGS */
+
+.power-energy-table th {
+    background: #0b1f4d;
+    color: #ffffff;
+    padding: 10px 2px;
+    border: 1px solid #d6e2f1;
+    font-size: 10px;
+    font-weight: 600;
+    line-height: 1.4;
+    white-space: normal;
+    overflow-wrap: normal;
+    word-break: normal;
+}
+
+/* TABLE DATA */
+
+.power-energy-table td {
+    padding: 10px 2px;
+    border: 1px solid #d6e2f1;
+    color: #26364d;
+    font-size: 10px;
+    white-space: nowrap;
+}
+
+/* ALTERNATE ROWS */
+
+.power-energy-table tbody tr:nth-child(even) {
+    background: #f2f7fd;
+}
+
+/* DESIGN DISCHARGE ROW */
+
+.power-energy-table .design-discharge-row {
+    background: #fff0f0 !important;
+}
+
+.power-energy-table .design-discharge-row td {
+    color: #d62828;
+    font-weight: 700;
+}
+
+/* CAPPED ACTUAL POWER */
+
+.power-energy-table .actual-power-capped {
+    color: #d62828 !important;
+    font-weight: 700;
+}
+
+/* TOTAL ENERGY FOOTER */
+
+.power-energy-table tfoot td {
+    background: #eaf2fc;
+    color: #0b1f4d;
+    border: 1px solid #c8d9f1;
+    padding: 10px 1px;
+    font-size: 9px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.power-energy-table tfoot td:last-child {
+    color: #26364d;
+}
+
+/* MOBILE RESPONSIVENESS */
+
+@media (max-width: 600px) {
+
+    .power-table-wrapper {
+        margin-top: 12px;
+    }
+
+    .power-energy-table {
+        font-size: 9px;
+    }
+
+    .power-energy-table th {
+        padding: 8px 1px;
+        font-size: 9px;
+        line-height: 1.3;
+    }
+
+    .power-energy-table td {
+        padding: 9px 1px;
+        font-size: 9px;
+    }
+
+    .power-energy-table tfoot td {
+        padding: 8px 1px;
+        font-size: 8px;
+    }
+}
+
+
+/* ==========================================
+   POWER–ENERGY TABLE
+   WIDER WITH HORIZONTAL SCROLL
+========================================== */
+
+.power-table-wrapper {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: auto !important;
+    overflow-y: hidden;
+    -webkit-overflow-scrolling: touch;
+}
+
+.power-energy-table {
+    width: 780px !important;
+    min-width: 780px !important;
+    max-width: none;
+    table-layout: fixed;
+    font-size: 10px;
+}
+
+/* KEEP EXISTING TEXT AND ROW SIZES */
+
+.power-energy-table th {
+    padding: 10px 2px;
+    font-size: 10px;
+}
+
+.power-energy-table td {
+    padding: 10px 2px;
+    font-size: 10px;
+}
+
+.power-energy-table tfoot td {
+    padding: 10px 2px;
+    font-size: 9px;
+}
+
+/* DESKTOP */
+
+@media (min-width: 769px) {
+    .power-energy-table {
+        width: 100% !important;
+        min-width: 780px !important;
+    }
+}
+
+/* DESIGN DISCHARGE ENERGY CELL */
+
+.design-discharge-row td:last-child {
+    background: #ffffff !important;
+    color: #26364d !important;
+    font-weight: 500;
+}
+
+
+/* ==========================================
+   POWER CALCULATION - IMPORTANT NOTE
+========================================== */
+
+.power-calculation-note {
+    margin: 24px 0 12px;
+    padding: 20px;
+    background: #f0f6ff;
+    border: 1px solid #d2e2f7;
+    border-left: 4px solid #146df5;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(11, 31, 77, 0.06);
+}
+
+.power-calculation-note h4 {
+    margin: 0 0 14px;
+    color: #0b1f4d;
+    font-size: 17px;
+    font-weight: 700;
+}
+
+.power-calculation-note p {
+    margin: 10px 0;
+    color: #34445d;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.power-note-formula {
+    margin-top: 16px;
+    padding: 13px 10px;
+    background: #ffffff;
+    border: 1px solid #d6e3f5;
+    border-radius: 9px;
+    color: #0b1f4d;
+    font-size: 15px;
+    font-weight: 700;
+    text-align: center;
+}
+
+@media (max-width: 600px) {
+    .power-calculation-note {
+        margin: 20px 0 10px;
+        padding: 15px;
+    }
+
+    .power-calculation-note h4 {
+        font-size: 15px;
+    }
+
+    .power-calculation-note p {
+        font-size: 13px;
+    }
+
+    .power-note-formula {
+        font-size: 13px;
+    }
+}
+
+
+/* =====================================
+   TOTAL, FIRM & SECONDARY ENERGY
+===================================== */
+
+.energy-result-card {
+    background: #ffffff;
+    border: 1px solid #d5e2f3;
+    border-radius: 10px;
+    padding: 12px 14px;
+    margin: 12px 0;
+    box-shadow: 0 3px 9px rgba(11, 31, 77, 0.05);
+}
+
+/* Plain headings - no separate box */
+
+.energy-result-card h3 {
+    background: transparent;
+    border: none;
+    box-shadow: none;
+    padding: 0;
+    margin: 0 0 6px;
+    color: #0b1f4d;
+    font-size: 15px;
+    font-weight: 650;
+}
+
+/* Energy values */
+
+.energy-result-value {
+    color: #146df5;
+    font-size: 20px;
+    font-weight: 700;
+    margin: 0;
+}
+
+/* Show / Hide solution */
+
+.energy-solution {
+    margin-top: 10px;
+}
+
+.energy-solution-toggle {
+    width: 100%;
+    padding: 10px 12px;
+    background: #f0f6ff;
+    color: #0b1f4d;
+    border: 1px solid #d5e2f3;
+    border-radius: 7px;
+    font-size: 13px;
+    font-weight: 600;
+    text-align: left;
+    cursor: pointer;
+}
+
+.energy-solution-content {
+    background: transparent;
+    border: none;
+    box-shadow: none;
+    padding: 10px 2px;
+    margin-top: 6px;
+    color: #26364d;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.energy-solution-content p {
+    margin: 7px 0;
+}
+
+.energy-solution-content strong {
+    color: #0b1f4d;
+}
+
+/* Calculation of Energy spacing */
+
+#energyCalculationSolutionResult {
+    margin: 28px 0 30px;
+}
+
+
+/* =====================================
+   PDC INFORMATION PANEL
+===================================== */
+
+.pdc-information {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    margin-top: 22px;
+}
+
+.pdc-info-item {
+    background: #ffffff;
+    border: 1px solid #d5e2f3;
+    border-radius: 9px;
+    padding: 12px 14px;
+}
+
+.pdc-info-item span {
+    display: block;
+    color: #52647e;
+    font-size: 13px;
+    margin-bottom: 6px;
+}
+
+.pdc-info-item strong {
+    color: #0b1f4d;
+    font-size: 17px;
+    font-weight: 700;
+}
+
+.pdc-firm {
+    background: #16a085;
+}
+
+@media (max-width: 480px) {
+    .pdc-information {
+        gap: 9px;
+    }
+
+    .pdc-info-item {
+        padding: 10px;
+    }
+
+    .pdc-info-item strong {
+        font-size: 15px;
+    }
+}
+
+
+/* PDC GRAPH TOOLTIP */
+
+#pdcGraphContainer {
+    position: relative;
+}
+
+#pdcTooltip {
+    display: none;
+    position: absolute;
+    padding: 10px 13px;
+    background: #ffffff;
+    color: #0b1f4d;
+    border: 1px solid #c8d9f1;
+    border-radius: 8px;
+    font-size: 12px;
+    line-height: 1.7;
+    box-shadow: 0 4px 14px rgba(11, 31, 77, 0.15);
+    z-index: 100;
+    pointer-events: none;
+    min-width: 180px;
+}
+
+
+/* PDC ENERGY AREA LEGEND */
+
+.legend-line.pdc-primary {
+    background: #9fc5ff;
+    border: 1px solid #6fa5ef;
+}
+
+.legend-line.pdc-secondary {
+    background: #ffc77d;
+    border: 1px solid #e9a64d;
+}
+
+
+/* PDC LEGEND COLOURS */
+
+#powerDurationCurveResult .legend-line.fdc-blue {
+    background: #0871cf;
+}
+
+#powerDurationCurveResult .legend-line.fdc-orange {
+    background: #202936;
+}
+
+#powerDurationCurveResult .legend-line.pdc-firm {
+    background: #2878c8;
+}
+
+#powerDurationCurveResult .legend-line.pdc-primary {
+    background: #b7cde5;
+    border: 1px solid #6f9bc9;
+}
+
+#powerDurationCurveResult .legend-line.pdc-secondary {
+    background: #b9dfce;
+    border: 1px solid #75b99a;
+}
+
+/* PDC DESIGN DISCHARGE LEGEND MARKER */
+
+#powerDurationCurveResult .legend-line.pdc-design {
+    width: 10px;
+    height: 10px;
+    background: #e53935;
+    border: none;
+    border-radius: 50%;
+    display: inline-block;
+    vertical-align: middle;
+}
+
+
+/* ENERGY SUMMARY VALUE FONT SIZE */
+
+.energy-result-value {
+    font-size: 16px;
+}
+
+/* =================================
+   PREMIUM 3D PDC HEADING CARD
+================================= */
+
+#powerDurationCurveResult .hydro-section-heading {
+    background: linear-gradient(
+        145deg,
+        #ffffff,
+        #f0f6ff
+    );
+
+    border: 1px solid #d2e1f4;
+    border-left: 5px solid #146df5;
+
+    border-radius: 12px;
+
+    padding: 16px 18px;
+
+    margin-top: 32px;
+    margin-bottom: 22px;
+
+    box-shadow:
+        0 5px 0 #e3ecf8,
+        0 8px 16px rgba(11, 31, 77, 0.09);
+}
+
+#powerDurationCurveResult .hydro-section-heading h3 {
+    margin: 0;
+    padding: 0;
+
+    background: transparent;
+    border: none;
+    box-shadow: none;
+
+    color: #0b1f4d;
+    font-size: 20px;
+    font-weight: 750;
+}
