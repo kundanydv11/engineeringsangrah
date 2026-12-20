@@ -1659,7 +1659,7 @@ function showContact() {
         <div class="contact-line"></div>
 
         <p class="contact-intro">
-            Have questions, suggestions, or feedback about Engineering Sutra?
+            Have questions, suggestions, or feedback about Engineering Sangrah ?
             We'd love to hear from you!
         </p>
 
