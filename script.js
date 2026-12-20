@@ -644,7 +644,7 @@ function showChapter(chapterNumber) {
     const numericalCard = chaptersWithNumericals.includes(chapterNumber)
         ? `
             <button class="resource-card"
-                onclick="window.location.href='numerical/HE${chapterNumber}.html'">
+                onclick="window.location.href='Numerical/HE${chapterNumber}.html'">
 
                 <span class="resource-icon">
                     <img src="Images/ns.jpeg" alt="Numericals">
