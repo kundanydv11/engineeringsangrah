@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chapter 2 - Hydropower Engineering</title>
+  <link rel="stylesheet" href="HE2.css">
+</head>
+
+<body>
+  <main class="page">
+
+    <h1>Power Potential and Energy Estimation</h1>
+
+    <!-- TYPE 1 NUMERICAL BOX -->
+    <div class="numerical-box">
+
+      <h2 class="numerical-title">
+        Type 1 : Best Installed Capacity, Firm Energy, Secondary Energy, Total Energy and Power Factor
+      </h2>
+
+      <!-- QUESTION: VISIBLE INITIALLY -->
+      <section class="question-section">
+
+        <p>The mean monthly flow of a river at the headworks site of a ROR hydropower project is as follows :</p>
+
+        <div class="table-wrap fdc-table-wrap">
+          <table class="fdc-table fdc-ranking-table">
+            <thead>
+              <tr>
+                <th>Month</th>
+                <th>Jan</th><th>Feb</th><th>Mar</th><th>Apr</th><th>May</th><th>Jun</th>
+                <th>Jul</th><th>Aug</th><th>Sep</th><th>Oct</th><th>Nov</th><th>Dec</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th>Q (m³/s)</th>
+                <td>90</td><td>85</td><td>80</td><td>95</td><td>200</td><td>500</td>
+                <td>1000</td><td>1200</td><td>800</td><td>450</td><td>150</td><td>100</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p>The other data are as follows: The net available head = 150 m; the efficiency of turbine = 95%; the efficiency of generator = 97%; fixed cost = NRs. 10,00,00,00,000; variable cost (present worth value) = NRs. 1,50,000/kW; energy price = NRs. 10 per unit; interest rate = 10%; economic life of the project = 45 years. Estimate the best installed capacity, firm energy, secondary energy, total energy, and power factor of the project.</p>
+      </section>
+
+      <!-- SHOW/HIDE SOLUTION BUTTON -->
+      <div class="solution-toggle">
+        <button
+          type="button"
+          class="show-solution"
+          onclick="toggleSolution('numericalSolution1', this)">
+          Show Numerical Solution
+        </button>
+      </div>
+
+      <!-- COMPLETE SOLUTION: HIDDEN INITIALLY -->
+      <div id="numericalSolution1" class="solution-content" hidden>
+
+        <section>
+          <h2>Solution :-</h2>
+          <h3>Given :</h3>
+          <p>Net available head, H = 150 m</p>
+          <p>Turbine efficiency, η<sub>t</sub> = 95% = 0.95</p>
+          <p>Generator efficiency, η<sub>g</sub> = 97% = 0.97</p>
+          <p>Overall efficiency, η<sub>o</sub> = η<sub>t</sub> × η<sub>g</sub></p>
+          <p>η<sub>o</sub> = 0.95 × 0.97 = 0.9215 = 92.15%</p>
+          <p>Fixed cost = NRs. 10,00,00,00,000</p>
+          <p>Variable cost (present worth value), V<sub>c</sub> = NRs. 1,50,000/kW</p>
+          <p>Energy price = NRs. 10 per unit (kWh) = NRs. 10,000/MWh</p>
+          <p>Interest rate, i = 10% = 0.1</p>
+          <p>Economic life of project, n = 45 years</p>
+        </section>
+
+        <section>
+          <p>Let x be the optimum percentage of time for which the plant operates at its optimum installed capacity.</p>
+
+          <h4>For 1 kW installed capacity :</h4>
+          <p>Total energy generated annually, E = 1 kW × 365 × 24 × x%</p>
+          <p>E = 8760 × x% kWh</p>
+          <p>E = 8.76 × x% MWh</p>
+
+          <h4>Marginal Benefit (MB) :</h4>
+          <p>MB = Energy generated × Energy price</p>
+          <p>MB = 8.76x% × 10,000</p>
+          <p>MB = 87,600x%</p>
+          <p>MB = 876x</p>
+
+          <h4>Capital Recovery Factor (CRF) :</h4>
+          <p>CRF = i(1 + i)<sup>n</sup> / [(1 + i)<sup>n</sup> − 1]</p>
+          <p>CRF = 0.1(1 + 0.1)<sup>45</sup> / [(1 + 0.1)<sup>45</sup> − 1]</p>
+          <p>CRF = 0.10139</p>
+
+          <h4>Annualized variable cost :</h4>
+          <p>C<sub>v</sub> = V<sub>c</sub> × CRF</p>
+          <p>C<sub>v</sub> = 150000 × 0.10139</p>
+          <p>C<sub>v</sub> = NRs. 15208.65 /kW/year</p>
+
+          <h4>Marginal cost (MC) :</h4>
+          <p>MC = C<sub>v</sub> + Annual O&amp;M cost</p>
+          <p>MC = 15208.65 + 0</p>
+          <p>MC = 15208.65</p>
+
+          <h4>At optimum installed capacity :</h4>
+          <p>MB = MC</p>
+          <p>876x = 15208.65</p>
+          <p>x = 15208.65 / 876</p>
+          <p>x = 17.36%</p>
+          <p>&#8756 Optimum percentage of time = 17.36%.</p>
+        </section>
+
+        <section class="fdc-card">
+          <h3>Flow Duration Curve (FDC) Table :-</h3>
+
+          <div class="table-wrap fdc-table-wrap">
+            <table class="fdc-table fdc-ranking-table">
+              <thead>
+                <tr>
+                  <th>Month</th>
+                  <th>Discharge<br>Q (m³/s)</th>
+                  <th>Discharge in descending<br>order (m³/s)</th>
+                  <th>Rank (m)</th>
+                  <th>Probability of exceedance (%)<br>(P = m/N × 100)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td>Jan</td><td>90</td><td>1200</td><td>1</td><td>8.33</td></tr>
+                <tr><td>Feb</td><td>85</td><td>1000</td><td>2</td><td>16.67</td></tr>
+                <tr><td>March</td><td>80</td><td>800</td><td>3</td><td>25</td></tr>
+                <tr><td>Apr</td><td>95</td><td>500</td><td>4</td><td>33.33</td></tr>
+                <tr><td>May</td><td>200</td><td>450</td><td>5</td><td>41.67</td></tr>
+                <tr><td>Jun</td><td>500</td><td>200</td><td>6</td><td>50</td></tr>
+                <tr><td>July</td><td>1000</td><td>150</td><td>7</td><td>58.33</td></tr>
+                <tr><td>Aug</td><td>1200</td><td>100</td><td>8</td><td>66.67</td></tr>
+                <tr><td>Sep</td><td>800</td><td>95</td><td>9</td><td>75</td></tr>
+                <tr><td>Oct</td><td>450</td><td>90</td><td>10</td><td>83.33</td></tr>
+                <tr><td>Nov</td><td>150</td><td>85</td><td>11</td><td>91.67</td></tr>
+                <tr><td>Dec</td><td>100</td><td>80</td><td>12</td><td>100</td></tr>
+                <tr class="fdc-total-row">
+  <td></td>
+  <td></td>
+  <td></td>
+  <td>N = 12</td>
+  <td></td>
+</tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section>
+          <h3>Calculation of design discharge (Q<sub>d</sub>) :</h3>
+          <p>The optimum percentage of time is 17.36%.</p>
+          <p>From the FDC table :</p>
+          <p>At 16.67%, discharge = 1000 m³/s</p>
+          <p>At 25%, discharge = 800 m³/s</p>
+          <p>Using linear interpolation,</p>
+          <p>Q<sub>d</sub> = 1000 + [(17.36 − 16.67) / (25 − 16.67)] × (800 − 1000)</p>
+          <p>Q<sub>d</sub> = 983.43 m³/s</p>
+          <p>&#8756 Design discharge, Q<sub>d</sub> = 983.43 m³/s.</p>
+        </section>
+
+        <section>
+          <h3>Calculation of best installed capacity :</h3>
+          <p>Best installed capacity = η<sub>o</sub> × 9.81 × Q<sub>d</sub> × H</p>
+          <p>= 0.9215 × 9.81 × 983.43 × 150</p>
+          <p>= 1,333.52 MW</p>
+        </section>
+
+        <section>
+          <h3>Energy calculation table :-</h3>
+
+          <div class="table-wrap energy-table-wrap">
+            <table class="energy-table">
+              <thead>
+                <tr>
+                  <th>Month</th>
+                  <th>Monthly Discharge<br>(m³/s)</th>
+                  <th>Discharge in Descending <br>Order (m³/s)</th>
+                  <th>Rank (m)</th>
+                  <th>Probability of exceedance %</th>
+                  <th>Power (MW)</th>
+                  <th>Actual Power (MW)</th>
+                  <th>Energy (GWh)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td>January</td><td>90</td><td>1200</td><td>1</td><td>8.33%</td><td>1627.18</td><td>1333.52</td><td>973.08</td></tr>
+                <tr><td>February</td><td>85</td><td>1000</td><td>2</td><td>16.67%</td><td>1355.99</td><td>1333.52</td><td>974.25</td></tr>
+                <tr><td>DESIGN Q</td><td>—</td><td>983.43</td><td>—</td><td>17.36%</td><td>1333.52</td><td>1333.52</td><td>80.60</td></tr>
+                <tr><td>March</td><td>80</td><td>800</td><td>3</td><td>25.00%</td><td>1084.79</td><td>1084.79</td><td>809.24</td></tr>
+                <tr><td>April</td><td>95</td><td>500</td><td>4</td><td>33.33%</td><td>677.99</td><td>677.99</td><td>643.16</td></tr>
+                <tr><td>May</td><td>200</td><td>450</td><td>5</td><td>41.67%</td><td>610.19</td><td>610.19</td><td>470.56</td></tr>
+                <tr><td>June</td><td>500</td><td>200</td><td>6</td><td>50.00%</td><td>271.20</td><td>271.20</td><td>321.58</td></tr>
+                <tr><td>July</td><td>1000</td><td>150</td><td>7</td><td>58.33%</td><td>203.40</td><td>203.40</td><td>173.16</td></tr>
+                <tr><td>August</td><td>1200</td><td>100</td><td>8</td><td>66.67%</td><td>135.60</td><td>135.60</td><td>123.83</td></tr>
+                <tr><td>September</td><td>800</td><td>95</td><td>9</td><td>75.00%</td><td>128.82</td><td>128.82</td><td>96.47</td></tr>
+                <tr><td>October</td><td>450</td><td>90</td><td>10</td><td>83.33%</td><td>122.04</td><td>122.04</td><td>91.53</td></tr>
+                <tr><td>November</td><td>150</td><td>85</td><td>11</td><td>91.67%</td><td>115.26</td><td>115.26</td><td>86.68</td></tr>
+                <tr><td>December</td><td>100</td><td>80</td><td>12</td><td>100.00%</td><td>108.48</td><td>108.48</td><td>81.63</td></tr>
+                <tr><td></td><td></td><td><td></td><td></td><td></td><td>Total Energy</td><td>4925.78 GWh</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section>
+  <h3>Calculation of Total Energy, Firm Energy, Secondary Energy and Plant Factor :</h3>
+
+  <p><strong>Total energy :</strong></p>
+  <p> Total energy = 4925.78 GWh</p>
+
+  <p><strong>Firm (Primary) Energy :</strong></p>
+  <p>Firm (Primary) Energy = 108.48 × 365 × 24 / 1000</p>
+  <p>= 950.28 GWh</p>
+
+  <p><strong>Secondary Energy :</strong></p>
+  <p> Secondary Energy = Total energy − Firm energy</p>
+  <p>= 4925.78 − 950.28</p>
+  <p>= 3975.51 GWh</p>
+
+  <p><strong>Plant Factor (PF) :</strong></p>
+  <p>PF = (Total annual energy / (Installed capacity × 8.76)) × 100</p>
+  <p>PF = (4925.78 / (1333.52 × 8.76)) × 100</p>
+  <p>PF = 42.16%</p>
+</section>
+
+
+
+      </div>
+      <!-- END SOLUTION -->
+
+    </div>
+    <!-- END TYPE 1 BOX -->
+
+  </main>
+
+  <script>
+    function toggleSolution(solutionId, button) {
+      const solution = document.getElementById(solutionId);
+
+      solution.hidden = !solution.hidden;
+
+      button.textContent = isHidden
+        ? "Hide Numerical Solution"
+        : "Show Numerical Solution";
+    }
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,473 @@
+/* =========================================
+   CHAPTER 2 - TYPE 1 NUMERICAL
+   File: chapter2-type1.css
+   ========================================= */
+
+/* ---------- General Settings ---------- */
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background: #ffffff;
+  color: #222222;
+  font-family: Arial, Helvetica, sans-serif;
+  line-height: 1.6;
+}
+
+.page {
+  width: 100%;
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 18px 8px 35px;
+}
+
+/* ---------- Main Headings ---------- */
+
+h1 {
+  color: #0b1f4d;
+  font-size: 28px;
+  font-weight: 800;
+  margin: 0 0 22px;
+  line-height: 1.35;
+  text-align: center;
+  margin-top: 5px;
+}
+
+h2 {
+  color: #0b1f4d;
+  font-size: 22px;
+  font-weight: 700;
+  margin: 24px 0 12px;
+}
+
+h3 {
+  color: #0b1f4d;
+  font-size: 19px;
+  font-weight: 700;
+  margin: 20px 0 10px;
+}
+
+h4 {
+  color: #0b1f4d;
+  font-size: 16px;
+  font-weight: 700;
+  margin: 16px 0 8px;
+}
+
+p {
+  margin: 8px 0 12px;
+}
+
+section {
+  margin-bottom: 20px;
+}
+
+/* =========================================
+   3D NUMERICAL BOX
+   ========================================= */
+
+.numerical-box {
+  width: calc(100% - 12px);
+  margin: 18px 6px 30px;
+  padding: 18px 16px;
+
+  background: #ffffff;
+  border: 1px solid #b8c8df;
+  border-radius: 8px;
+
+  box-shadow : none;
+}
+
+/* Numerical title */
+
+.numerical-title {
+  color: #0b1f4d;
+  font-size: 21px;
+  font-weight: 800;
+  line-height: 1.45;
+
+  margin: 0 0 18px;
+  padding-bottom: 12px;
+
+  border-bottom: 2px solid #dce7f5;
+  text-shadow: 0 1px 1px rgba(11, 31, 77, 0.08);
+}
+
+/* Question section */
+
+.question-section {
+  margin-bottom: 20px;
+}
+
+/* =========================================
+   SHOW / HIDE NUMERICAL SOLUTION BUTTON
+   ========================================= */
+
+.solution-toggle {
+  width: 100%;
+  margin-top: 22px;
+}
+
+/* 3D Button */
+
+.show-solution {
+  display: block;
+  width: 100%;
+  min-height: 48px;
+
+  padding: 12px 16px;
+
+  color: #ffffff;
+  background: linear-gradient(
+    180deg,
+    #1d4f9b 0%,
+    #0b1f4d 100%
+  );
+
+  border: 1px solid #0b1f4d;
+  border-radius: 8px;
+
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.2px;
+
+  cursor: pointer;
+
+  box-shadow:
+    0 4px 0 #06132f,
+    0 7px 12px rgba(11, 31, 77, 0.20);
+
+  transition:
+    transform 0.15s ease,
+    box-shadow 0.15s ease,
+    background 0.15s ease;
+}
+
+.show-solution:hover {
+  background: linear-gradient(
+    180deg,
+    #0b1f4d 0%,
+    #0b1f4d 100%
+  );
+}
+
+.show-solution:active {
+  transform: translateY(3px);
+
+  box-shadow:
+    0 1px 0 #06132f,
+    0 3px 6px rgba(11, 31, 77, 0.16);
+}
+
+.show-solution:focus-visible {
+  outline: 3px solid #0b1f4d;
+  outline-offset: 3px;
+}
+
+/* Solution content */
+
+.solution-content {
+  margin-top: 22px;
+}
+
+/* Keep solution hidden until button is clicked */
+
+.solution-content[hidden] {
+  display: none !important;
+}
+
+/* =========================================
+   TABLES
+   ========================================= */
+
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  margin: 12px 0 18px;
+  -webkit-overflow-scrolling: touch;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  border-spacing: 0;
+  margin: 12px 0 18px;
+  background: #ffffff;
+}
+
+th,
+td {
+  border: 1px solid #9eacc0;
+  padding: 9px 10px;
+  text-align: center;
+  vertical-align: middle;
+  font-size: 14px;
+}
+
+th {
+  background: #0b1f4d;
+  color: #ffffff;
+  font-weight: 700;
+}
+
+td {
+  color: #222222;
+  background: #ffffff;
+}
+
+/* =========================================
+   MONTHLY DISCHARGE TABLE
+   ========================================= */
+
+.fdc-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  margin: 12px 0 18px;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Wide monthly discharge table */
+
+.fdc-table-wrap:has(table thead th:nth-child(6)) table {
+  min-width: 680px;
+}
+
+/* =========================================
+   FIVE-COLUMN FDC TABLE
+   ========================================= */
+
+.fdc-ranking-table {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+}
+
+.fdc-ranking-table th,
+.fdc-ranking-table td {
+  padding: 8px 4px;
+  font-size: 13px;
+  overflow-wrap: break-word;
+  word-wrap: break-word;
+}
+
+
+
+/* =========================================
+   RESPONSIVE DESIGN
+   ========================================= */
+
+@media (max-width: 600px) {
+
+  .page {
+    padding: 14px 6px 25px;
+  }
+
+  h1 {
+    font-size: 23px;
+    margin-bottom: 18px;
+  }
+
+  h2 {
+    font-size: 19px;
+  }
+
+  h3 {
+    font-size: 17px;
+  }
+
+  h4 {
+    font-size: 15px;
+  }
+
+  p {
+    font-size: 14px;
+  }
+
+  /* Numerical box on mobile */
+
+  .numerical-box {
+    width: calc(100% - 8px);
+    margin: 14px 4px 25px;
+    padding: 10px 8px;
+
+    
+    border-radius: 10px;
+
+  }
+
+  .numerical-title {
+    font-size: 19px;
+    margin-bottom: 15px;
+    padding-bottom: 10px;
+  }
+
+  /* Show / Hide button */
+
+  .show-solution {
+    min-height: 46px;
+    font-size: 14px;
+    padding: 11px 12px;
+  }
+
+  /* General table sizing */
+
+  th,
+  td {
+    padding: 7px 6px;
+    font-size: 12px;
+  }
+
+  /* Five-column FDC table fits mobile */
+
+  .fdc-ranking-table {
+    width: 100%;
+    min-width: 0;
+    table-layout: fixed;
+  }
+
+  .fdc-ranking-table th,
+  .fdc-ranking-table td {
+    padding: 6px 2px;
+    font-size: 10px;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+  }
+
+  /* Monthly discharge and energy tables
+     can scroll horizontally */
+
+  .fdc-table-wrap:has(table thead th:nth-child(6)) table {
+    min-width: 680px;
+  }
+
+}
+
+/* =========================================
+   PRINT SETTINGS
+   ========================================= */
+
+@media print {
+
+  body {
+    background: #ffffff;
+    color: #000000;
+  }
+
+  .page {
+    max-width: 100%;
+    padding: 0;
+  }
+
+  .numerical-box {
+    width: 100%;
+    margin: 10px 0;
+    border: 1px solid #999999;
+    box-shadow: none;
+    break-inside: avoid;
+  }
+
+  .solution-toggle {
+    display: none;
+  }
+
+  .solution-content,
+  .solution-content[hidden] {
+    display: block !important;
+  }
+
+  table {
+    break-inside: avoid;
+  }
+}
+
+
+
+/* =========================================
+   COMPACT ENERGY CALCULATION TABLE
+   ========================================= */
+
+.energy-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  margin: 10px 0 16px;
+  -webkit-overflow-scrolling: touch;
+}
+
+.energy-table {
+  width: 100%;
+  min-width: 780px;
+  border-collapse: collapse;
+  border-spacing: 0;
+  margin: 0;
+  background: #ffffff;
+}
+
+/* Table header */
+
+.energy-table th {
+  background: #0b1f4d;
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 8px 5px;
+  line-height: 1.35;
+  border: 1px solid #9eacc0;
+  text-align: center;
+}
+
+/* Table data */
+
+.energy-table td {
+  color: #222222;
+  background: #ffffff;
+  font-size: 11px;
+  padding: 7px 5px;
+  line-height: 1.3;
+  border: 1px solid #cbd3dd;
+  text-align: center;
+  white-space: nowrap;
+}
+
+/* Alternate rows */
+
+.energy-table tbody tr:nth-child(even) td {
+  background: #f5f8fc;
+}
+
+/* Total energy row */
+
+.energy-table tbody tr:last-child td {
+  background: #e4edf7;
+  color: #0b1f4d;
+  font-weight: 700;
+}
+
+/* =========================================
+   MOBILE
+   ========================================= */
+
+@media (max-width: 600px) {
+
+  .energy-table {
+    min-width: 780px;
+  }
+
+  .energy-table th {
+    font-size: 10px;
+    padding: 7px 4px;
+  }
+
+  .energy-table td {
+    font-size: 10px;
+    padding: 6px 4px;
+  }
+}
+

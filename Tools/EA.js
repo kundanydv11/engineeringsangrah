@@ -6,9 +6,15 @@ document.addEventListener("DOMContentLoaded", function () {
 
     const interestRate = document.getElementById("interestRate");
     const energyPrice = document.getElementById("energyPrice");
+    const energyPriceUnit = document.getElementById("energyPriceUnit");
+
     const variableCost = document.getElementById("variableCost");
+    const variableCostUnit = document.getElementById("variableCostUnit");
+
     const omPercentage = document.getElementById("omPercentage");
     const omFixed = document.getElementById("omFixed");
+    const omFixedUnit = document.getElementById("omFixedUnit");
+
     const plantLife = document.getElementById("plantLife");
 
     const omPercentageGroup = document.getElementById("omPercentageGroup");
@@ -16,13 +22,42 @@ document.addEventListener("DOMContentLoaded", function () {
 
     const calculateBtn = document.getElementById("calculateBtn");
 
+
     // =========================================
-    // FORMAT NUMBER
+    // NUMBER FORMATTING
     // =========================================
 
     function fmt(value, decimals = 2) {
         return Number(value).toFixed(decimals);
     }
+
+    function currencyName(unit) {
+        return unit.startsWith("NRs") ? "NRs" : "$";
+    }
+
+
+    // =========================================
+    // UNIT CONVERSION
+    // =========================================
+
+    function convertEnergyPrice(value, unit) {
+
+        if (unit.endsWith("/kWh")) {
+            return value * 1000;
+        }
+
+        return value;
+    }
+
+    function convertPowerCost(value, unit) {
+
+        if (unit.includes("/MW")) {
+            return value / 1000;
+        }
+
+        return value;
+    }
+
 
     // =========================================
     // O&M INPUT SELECTION
@@ -37,11 +72,15 @@ document.addEventListener("DOMContentLoaded", function () {
         if (!selected) return;
 
         if (selected.value === "percentage") {
+
             omPercentageGroup.style.display = "block";
             omFixedGroup.style.display = "none";
+
         } else {
+
             omPercentageGroup.style.display = "none";
             omFixedGroup.style.display = "block";
+
         }
     }
 
@@ -50,6 +89,7 @@ document.addEventListener("DOMContentLoaded", function () {
     });
 
     updateOMFields();
+
 
     // =========================================
     // ERROR MESSAGE
@@ -60,6 +100,7 @@ document.addEventListener("DOMContentLoaded", function () {
         let error = document.getElementById("economicError");
 
         if (!error) {
+
             error = document.createElement("div");
             error.id = "economicError";
 
@@ -80,9 +121,12 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
     function clearError() {
+
         const error = document.getElementById("economicError");
+
         if (error) error.remove();
     }
+
 
     // =========================================
     // CALCULATE BUTTON
@@ -92,18 +136,26 @@ document.addEventListener("DOMContentLoaded", function () {
 
         clearError();
 
-        // Read input values
+        // -------------------------------------
+        // READ INPUT VALUES
+        // -------------------------------------
 
         const iPercent = Number(interestRate.value);
-        const price = Number(energyPrice.value);
-        const Vc = Number(variableCost.value);
+        const priceInput = Number(energyPrice.value);
+        const vcInput = Number(variableCost.value);
         const n = Number(plantLife.value);
+
+        const priceUnit = energyPriceUnit.value;
+        const vcUnit = variableCostUnit.value;
 
         const selectedOM = document.querySelector(
             'input[name="omType"]:checked'
         );
 
-        // Validate required inputs
+
+        // -------------------------------------
+        // VALIDATION
+        // -------------------------------------
 
         if (
             interestRate.value.trim() === "" ||
@@ -111,28 +163,70 @@ document.addEventListener("DOMContentLoaded", function () {
             variableCost.value.trim() === "" ||
             plantLife.value.trim() === ""
         ) {
+
             showError("Please enter all required data.");
             return;
         }
 
         if (
             !Number.isFinite(iPercent) ||
-            !Number.isFinite(price) ||
-            !Number.isFinite(Vc) ||
+            !Number.isFinite(priceInput) ||
+            !Number.isFinite(vcInput) ||
             !Number.isFinite(n) ||
             iPercent < 0 ||
-            price <= 0 ||
-            Vc <= 0 ||
+            priceInput <= 0 ||
+            vcInput <= 0 ||
             n <= 0
         ) {
+
             showError("Please enter valid values for all fields.");
             return;
         }
 
         if (!selectedOM) {
+
             showError("Please select an Annual O&M cost type.");
             return;
         }
+
+
+        // -------------------------------------
+        // CURRENCY CONSISTENCY
+        // -------------------------------------
+
+        const priceCurrency = currencyName(priceUnit);
+        const vcCurrency = currencyName(vcUnit);
+
+        if (priceCurrency !== vcCurrency) {
+
+            showError(
+                "Energy selling price and variable cost must use the same currency (NRs or USD)."
+            );
+
+            return;
+        }
+
+        const currency = priceCurrency;
+
+
+        // -------------------------------------
+        // NORMALIZE UNITS
+        // -------------------------------------
+
+        // Energy selling price in currency/MWh
+
+        const price = convertEnergyPrice(
+            priceInput,
+            priceUnit
+        );
+
+        // Variable cost in currency/kW
+
+        const Vc = convertPowerCost(
+            vcInput,
+            vcUnit
+        );
+
 
         // =====================================
         // ANNUAL O&M COST
@@ -140,77 +234,154 @@ document.addEventListener("DOMContentLoaded", function () {
 
         let omCost;
         let omText;
+        let omInputText;
 
         if (selectedOM.value === "percentage") {
 
             if (omPercentage.value.trim() === "") {
+
                 showError("Please enter Annual O&M percentage.");
                 return;
             }
 
             const omPercent = Number(omPercentage.value);
 
-            if (!Number.isFinite(omPercent) || omPercent < 0) {
+            if (
+                !Number.isFinite(omPercent) ||
+                omPercent < 0
+            ) {
+
                 showError("Please enter a valid O&M percentage.");
                 return;
             }
 
+            // Percentage of variable cost
+
             omCost = Vc * omPercent / 100;
 
             omText =
-                `${fmt(omPercent)}% of $${fmt(Vc)} = $${fmt(omCost)}/kW/year`;
+                `${fmt(omPercent)}% of ${currency} ${fmt(Vc)}/kW = ${currency} ${fmt(omCost)}/kW/year`;
+
+            omInputText =
+                `${fmt(omPercent)}% of Vc`;
 
         } else {
 
             if (omFixed.value.trim() === "") {
+
                 showError("Please enter fixed Annual O&M cost.");
                 return;
             }
 
-            omCost = Number(omFixed.value);
+            const fixedInput = Number(omFixed.value);
 
-            if (!Number.isFinite(omCost) || omCost < 0) {
+            if (
+                !Number.isFinite(fixedInput) ||
+                fixedInput < 0
+            ) {
+
                 showError("Please enter a valid fixed O&M cost.");
                 return;
             }
 
-            omText = `$${fmt(omCost)}/kW/year`;
+            const fixedUnit = omFixedUnit.value;
+
+            if (currencyName(fixedUnit) !== currency) {
+
+                showError(
+                    "Fixed Annual O&M cost must use the same currency as the other economic inputs."
+                );
+
+                return;
+            }
+
+            omCost = convertPowerCost(
+                fixedInput,
+                fixedUnit
+            );
+
+            omText =
+                `${currency} ${fmt(omCost)}/kW/year`;
+
+            omInputText =
+                `${fmt(fixedInput)} ${fixedUnit}`;
         }
 
-        // =====================================
-        // STEP 3: CRF
-        // =====================================
-
-        const i = iPercent / 100;
-
-        let crf;
-
-        if (i === 0) {
-            crf = Vc / n;
-        } else {
-            const factor = Math.pow(1 + i, n);
-
-            crf = Vc * (i * factor) / (factor - 1);
-        }
 
         // =====================================
-        // STEP 4: MARGINAL COST
+        // STEP 1: ENERGY GENERATED
         // =====================================
 
-        const MC = crf + omCost;
+        // For 1 kW installed capacity:
+        //
+        // E = 1 × 365 × 24 × x/100
+        // E = 87.6x kWh
+        // E = 0.0876x MWh
+
+        const energyCoefficient = 8.76 / 100;
 
         // =====================================
         // STEP 2: MARGINAL BENEFIT
         // =====================================
 
+        // MB = 8.76x% × Energy price
+
         const MBcoefficient = 8.76 * price;
+
         const MBxCoefficient = MBcoefficient / 100;
 
+
         // =====================================
-        // STEP 5: OPTIMUM PERCENTAGE
+        // STEP 3: CAPITAL RECOVERY FACTOR
+        // =====================================
+
+        const i = iPercent / 100;
+
+        let CRF;
+
+        if (i === 0) {
+
+            CRF = 1 / n;
+
+        } else {
+
+            const factor = Math.pow(1 + i, n);
+
+            CRF = (i * factor) / (factor - 1);
+
+        }
+
+
+        // =====================================
+        // STEP 4: ANNUALIZED VARIABLE COST
+        // =====================================
+
+        const Cv = Vc * CRF;
+
+
+        // =====================================
+        // STEP 5: MARGINAL COST
+        // =====================================
+
+        const MC = Cv + omCost;
+
+
+        // =====================================
+        // STEP 6: OPTIMUM PERCENTAGE
         // =====================================
 
         const x = MC / MBxCoefficient;
+
+
+        if (
+            !Number.isFinite(x) ||
+            x <= 0
+        ) {
+
+            showError("Unable to calculate the optimum percentage.");
+            return;
+        }
+
 
         // =====================================
         // REMOVE PREVIOUS RESULT
@@ -220,6 +391,7 @@ document.addEventListener("DOMContentLoaded", function () {
             document.getElementById("economicOutput");
 
         if (previousOutput) previousOutput.remove();
+
 
         // =====================================
         // CREATE OUTPUT
@@ -269,32 +441,34 @@ document.addEventListener("DOMContentLoaded", function () {
                             class="economic-solution-toggle"
                             id="solutionToggle">
 
-                        Hide Solution
+                        Show Solution
 
                     </button>
 
-                    <div id="solutionContent">
+                    <div id="solutionContent"
+                    style="display:none;">
+
 
                         <!-- GIVEN DATA -->
 
                         <div class="economic-given-data">
 
-                            <h4>Given Data</h4>
+                            <h4>Given :</h4>
 
                             <p>
                                 Interest rate (i) = ${fmt(iPercent)}%
                             </p>
 
                             <p>
-                                Energy selling price = $${fmt(price)}/MWh
+                                Energy selling price = ${fmt(priceInput)} ${priceUnit}
                             </p>
 
                             <p>
-                                Variable cost (Vc) = $${fmt(Vc)}/kW
+                                Variable cost (Vc) = ${fmt(vcInput)} ${vcUnit}
                             </p>
 
                             <p>
-                                Annual O&M cost = ${omText}
+                                Annual O&M cost = ${omInputText}
                             </p>
 
                             <p>
@@ -309,19 +483,27 @@ document.addEventListener("DOMContentLoaded", function () {
                         <div class="economic-step">
 
                             <h4>
-                                Step 1 : Let x be the optimum percentage of time for which the plant operates at its optimum installed capacity.
+                                Step 1: Annual energy generated
                             </h4>
 
-                            <p>For 1 kW of installed capacity :</p>
+                            <p>
+                                Let x be the optimum percentage of time
+                                for which the plant operates at its
+                                optimum installed capacity.
+                            </p>
+
+                            <p>
+                                For 1 kW of installed capacity :
+                            </p>
 
                             <div class="economic-formula">
 
                                 <p>
-                                    E = 1 kW × 365 × 24 × x%
+                                    Total energy generated annually, E = 1kW × 365 × 24 × x%
                                 </p>
 
                                 <p>
-                                    E = 8760x% kWh
+                                    E = 8760 x% kWh
                                 </p>
 
                                 <p>
@@ -337,7 +519,9 @@ document.addEventListener("DOMContentLoaded", function () {
 
                         <div class="economic-step">
 
-                            <h4>Step 2 : Marginal Benefit (MB)</h4>
+                            <h4>
+                                Step 2: Marginal Benefit (MB)
+                            </h4>
 
                             <div class="economic-formula">
 
@@ -346,7 +530,7 @@ document.addEventListener("DOMContentLoaded", function () {
                                 </p>
 
                                 <p>
-                                    MB = 8.76x% × ${fmt(price)}
+                                    MB = 8.76x% MWh × ${fmt(price)} ${currency}/MWh
                                 </p>
 
                                 <p>
@@ -354,11 +538,11 @@ document.addEventListener("DOMContentLoaded", function () {
                                 </p>
 
                                 <p>
-                                    MB = (${fmt(MBcoefficient)}x) / 100
+                                    MB = (${fmt(MBcoefficient)} × x)/100
                                 </p>
 
                                 <p>
-                                    MB = ${fmt(MBxCoefficient, 3)}x
+                                    MB = ${fmt(MBxCoefficient, 4)}x 
                                 </p>
 
                             </div>
@@ -370,24 +554,27 @@ document.addEventListener("DOMContentLoaded", function () {
 
                         <div class="economic-step">
 
-                            <h4>Step 3 : Capital Recovery Factor (CRF)</h4>
+                            <h4>
+                                Step 3: Capital Recovery Factor (CRF)
+                            </h4>
 
                             <div class="economic-formula">
 
                                 <p>
-                                    CRF = Vc × [i(1+i)<sup>n</sup> / ((1+i)<sup>n</sup> − 1)]
+                                    CRF = i(1+i)<sup>n</sup> /
+                                    [(1+i)<sup>n</sup> − 1]
                                 </p>
 
                                 <p>
-                                    CRF = ${fmt(Vc)} × [${fmt(i, 4)}(1+${fmt(i, 4)})<sup>${fmt(n, 0)}</sup> /
+                                    CRF = ${fmt(i, 5)}(1+${fmt(i, 5)})<sup>${fmt(n, 0)}</sup> /
                                 </p>
 
                                 <p>
-                                    ((1+${fmt(i, 4)})<sup>${fmt(n, 0)}</sup> − 1)]
+                                    [(1+${fmt(i, 5)})<sup>${fmt(n, 0)}</sup> − 1]
                                 </p>
 
                                 <p>
-                                    CRF = $${fmt(crf)}/kW/year
+                                    CRF = ${fmt(CRF, 5)}
                                 </p>
 
                             </div>
@@ -399,20 +586,22 @@ document.addEventListener("DOMContentLoaded", function () {
 
                         <div class="economic-step">
 
-                            <h4>Step 4 : Marginal Cost (MC)</h4>
+                            <h4>
+                                Step 4: Annualized Variable Cost (Cv)
+                            </h4>
 
                             <div class="economic-formula">
 
                                 <p>
-                                    MC = CRF + Annual O&M cost
+                                    Cv = Vc × CRF
                                 </p>
 
                                 <p>
-                                    MC = ${fmt(crf)} + ${fmt(omCost)}
+                                    Cv = ${currency} ${fmt(Vc)} /kW × ${fmt(CRF, 5)}
                                 </p>
 
                                 <p>
-                                    MC = $${fmt(MC)}/kW/year
+                                    Cv = ${currency} ${fmt(Cv)} /kW/year
                                 </p>
 
                             </div>
@@ -424,28 +613,22 @@ document.addEventListener("DOMContentLoaded", function () {
 
                         <div class="economic-step">
 
-                            <h4>Step 5. At optimum installed capacity :</h4>
+                            <h4>
+                                Step 5: Marginal Cost (MC)
+                            </h4>
 
                             <div class="economic-formula">
 
                                 <p>
-                                    MB / MC = 1
+                                    MC = Cv + Annual O&M cost
                                 </p>
 
                                 <p>
-                                    ${fmt(MBxCoefficient, 3)}x / ${fmt(MC)} = 1
+                                    MC = ${fmt(Cv)} + ${fmt(omCost)}
                                 </p>
 
                                 <p>
-                                    ${fmt(MBxCoefficient, 3)}x = ${fmt(MC)}
-                                </p>
-
-                                <p>
-                                    x = ${fmt(MC)} / ${fmt(MBxCoefficient, 3)}
-                                </p>
-
-                                <p>
-                                    x = ${fmt(x)}%
+                                    MC = ${currency} ${fmt(MC)} /kW/year
                                 </p>
 
                             </div>
@@ -457,7 +640,40 @@ document.addEventListener("DOMContentLoaded", function () {
 
                         <div class="economic-step">
 
-                            <h4>Step 6 : Optimum percentage of time</h4>
+                            <h4>
+                                Step 6: At optimum installed capacity
+                            </h4>
+
+                            <div class="economic-formula">
+
+                                <p>
+                                    MB = MC
+                                </p>
+
+                                <p>
+                                    ${fmt(MBxCoefficient, 4)}x = ${fmt(MC)}
+                                </p>
+
+                                <p>
+                                    x = ${fmt(MC)} / ${fmt(MBxCoefficient, 4)}
+                                </p>
+
+                                <p>
+                                    x = ${fmt(x)}%
+                                </p>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- FINAL ANSWER -->
+
+                        <div class="economic-step">
+
+                            <h4>
+                                Final Answer
+                            </h4>
 
                             <div class="economic-final-answer">
 
@@ -469,7 +685,9 @@ document.addEventListener("DOMContentLoaded", function () {
 
                             <p style="margin-top:15px;">
 
-                                Note : The calculated value of x can be used to calculate optimum installed capacity for further analysis.
+                                Note: The calculated value of x can be
+                                used to determine the optimum installed
+                                capacity in further analysis.
 
                             </p>
 
@@ -482,14 +700,19 @@ document.addEventListener("DOMContentLoaded", function () {
             </div>
         `;
 
+
         calculateBtn.insertAdjacentElement("afterend", output);
+
 
         // =====================================
         // SHOW / HIDE SOLUTION
         // =====================================
 
-        const toggle = document.getElementById("solutionToggle");
-        const content = document.getElementById("solutionContent");
+        const toggle =
+            document.getElementById("solutionToggle");
+
+        const content =
+            document.getElementById("solutionContent");
 
         toggle.addEventListener("click", function () {
 
@@ -507,7 +730,10 @@ document.addEventListener("DOMContentLoaded", function () {
 
         });
 
-        // Scroll to result
+
+        // =====================================
+        // SCROLL TO RESULT
+        // =====================================
 
         output.scrollIntoView({
             behavior: "smooth",

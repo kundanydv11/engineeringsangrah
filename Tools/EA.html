@@ -38,22 +38,34 @@
             </div>
 
             <div class="economic-field">
-                <label for="energyPrice">Energy Selling Price</label>
-                <div class="economic-input-wrap">
-                    <input type="number" id="energyPrice"
-                           placeholder="Enter energy selling price" step="any">
-                    <span>$/MWh</span>
-                </div>
-            </div>
+    <label for="energyPrice">Energy Selling Price</label>
+    <div class="economic-input-wrap">
+        <input type="number" id="energyPrice"
+               placeholder="Enter energy selling price" step="any">
 
-            <div class="economic-field">
-                <label for="variableCost">Variable Cost (Vc)</label>
-                <div class="economic-input-wrap">
-                    <input type="number" id="variableCost"
-                           placeholder="Enter variable cost" step="any">
-                    <span>$/kW</span>
-                </div>
-            </div>
+        <select id="energyPriceUnit">
+            <option value="NRs/MWh">NRs/MWh</option>
+            <option value="NRs/kWh">NRs/kWh</option>
+            <option value="USD/MWh">$/MWh</option>
+            <option value="USD/kWh">$/kWh</option>
+        </select>
+    </div>
+</div>
+
+           <div class="economic-field">
+    <label for="variableCost">Variable Cost (Vc)</label>
+    <div class="economic-input-wrap">
+        <input type="number" id="variableCost"
+               placeholder="Enter variable cost" step="any">
+
+        <select id="variableCostUnit">
+            <option value="NRs/kW">NRs/kW</option>
+            <option value="NRs/MW">NRs/MW</option>
+            <option value="USD/kW">$/kW</option>
+            <option value="USD/MW">$/MW</option>
+        </select>
+    </div>
+</div>
 
             <div class="economic-field">
                 <label>Annual O&M Cost</label>
@@ -84,10 +96,16 @@
 
                 <div id="omFixedGroup" style="display:none;">
                     <div class="economic-input-wrap">
-                        <input type="number" id="omFixed"
-                               placeholder="Enter fixed annual O&M cost" step="any">
-                        <span>$/kW/year</span>
-                    </div>
+    <input type="number" id="omFixed"
+           placeholder="Enter fixed annual O&M cost" step="any">
+
+    <select id="omFixedUnit">
+        <option value="NRs/kW/year">NRs/kW/year</option>
+        <option value="NRs/MW/year">NRs/MW/year</option>
+        <option value="USD/kW/year">$/kW/year</option>
+        <option value="USD/MW/year">$/MW/year</option>
+    </select>
+</div>
                 </div>
             </div>
 

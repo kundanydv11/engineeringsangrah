@@ -592,7 +592,7 @@ function showChapter(chapterNumber) {
     const chaptersWithFormulas = [];
 
     // Chapters containing numerical problems
-    const chaptersWithNumericals = [];
+    const chaptersWithNumericals = [2];
 
     // Chapters containing tools
     const chaptersWithTools = [2];

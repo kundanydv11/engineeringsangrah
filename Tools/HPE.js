@@ -102,9 +102,9 @@ function generateFDCTable(monthlyDischarge) {
                         <th>Discharge in descending order (m³/s)</th>
                         <th>Rank (m)</th>
                         <th>
-                            % of time
+                            Probability of exceedence (%)
                             <br>
-                            (m/N × 100)
+                            (P=m/N × 100)
                         </th>
                     </tr>
                 </thead>
@@ -240,7 +240,7 @@ dischargeMode.addEventListener("change", function () {
 // 2. FORMAT NUMBERS
 
 function formatHydroNumber(value) {
-    return Number(value.toFixed(4)).toString();
+    return Number(value.toFixed(2)).toString();
 }
 
 
@@ -257,7 +257,7 @@ function calculateFDCValue(monthlyDischarge, mode, inputValue) {
     // Assign rank and percentage of time
     const fdc = sorted.map((item, index) => ({
         Q: item.discharge,
-        P: ((index + 1) / N) * 100,
+        P: Number((((index + 1) / N) * 100).toFixed(2)),
         rank: index + 1
     }));
 
@@ -1798,7 +1798,7 @@ function calculateMainPowerResults(inputs) {
         0
     );
 
-    const meanDischarge = totalDischarge / 12;
+    const meanDischarge = Number((totalDischarge / 12).toFixed(2));
 
 
     // POWER AT MEAN FLOW
@@ -1914,7 +1914,7 @@ function generateEfficiencySteps(inputs) {
             </p>
 
             <p>
-                ηo = ${formatHydroNumber(decimal)}
+                ηo = ${Number(decimal).toFixed(4)}
             </p>
 
         `;
@@ -1938,7 +1938,7 @@ function generateEfficiencySteps(inputs) {
 
     const decimalValues = components.map(component =>
 
-        formatHydroNumber(component.decimal)
+        Number(component.decimal).toFixed(4)
 
     );
 
@@ -1989,13 +1989,13 @@ function generateEfficiencySteps(inputs) {
         </p>
 
         <p>
-            ηo = ${formatHydroNumber(inputs.overallEfficiency)}
+            ηo = ${Number(inputs.overallEfficiency).toFixed(4)}
         </p>
 
         <p><strong>Step 3: Convert into percentage</strong></p>
 
         <p>
-            ηo = ${formatHydroNumber(inputs.overallEfficiency)} × 100
+            ηo = ${Number(inputs.overallEfficiency).toFixed(4)} × 100
         </p>
 
         <p>
@@ -2060,31 +2060,31 @@ function displayInstalledCapacity(inputs, results) {
         <p>
             P = 9.81 × ${formatHydroNumber(inputs.designQ)}
             × ${formatHydroNumber(inputs.netHead)}
-            × ${formatHydroNumber(inputs.overallEfficiency)}
+            × ${Number(inputs.overallEfficiency).toFixed(4)}
         </p>
 
         <p><strong>Calculation:</strong></p>
 
         <p>
-            P = ${formatHydroNumber(power)} kW
+            P = ${Number(power).toFixed(2)} kW
         </p>
 
         <p><strong>Conversion into MW:</strong></p>
 
         <p>
-            P = ${formatHydroNumber(power)} / 1000
+            P = ${Number(power).toFixed(2)} / 1000
         </p>
 
         <p>
-            P = ${formatHydroNumber(powerMW)} MW
+            P = ${Number(powerMW).toFixed(2)} MW
         </p>
 
         <p><strong>Final Answer:</strong></p>
 
         <p class="power-result-value">
             Installed Capacity =
-            ${formatHydroNumber(powerMW)} MW
-            (${formatHydroNumber(power)} kW)  
+            ${Number(powerMW).toFixed(2)} MW
+            (${Number(power).toFixed(2)} kW)  
         </p>
 
     `;
@@ -2097,8 +2097,8 @@ function displayInstalledCapacity(inputs, results) {
         <h3>1. Installed Capacity</h3>
 
         <p class="power-result-value">
-            ${formatHydroNumber(powerMW)} MW
-            (${formatHydroNumber(power)} kW)
+            ${Number(powerMW).toFixed(2)} MW
+            (${Number(power).toFixed(2)} kW)
 
 
         </p>
@@ -2181,11 +2181,11 @@ function displayMeanFlowPower(inputs, results) {
         <p><strong>Calculation:</strong></p>
 
         <p>
-            Qmean = ${formatHydroNumber(totalDischarge)} / 12
+            Qmean = ${Number(totalDischarge).toFixed(2)} / 12
         </p>
 
         <p>
-            Qmean = ${formatHydroNumber(meanDischarge)} m³/s
+            Qmean = ${Number(meanDischarge).toFixed(2)} m³/s
         </p>
 
         <p><strong>Step 2: Calculate Power at Mean Flow</strong></p>
@@ -2200,33 +2200,33 @@ function displayMeanFlowPower(inputs, results) {
 
         <p>
             P = 9.81 ×
-            ${formatHydroNumber(inputs.overallEfficiency)} ×
-            ${formatHydroNumber(meanDischarge)} ×
+            ${Number(inputs.overallEfficiency).toFixed(4)} ×
+            ${Number(meanDischarge).toFixed(2)} ×
             ${formatHydroNumber(inputs.netHead)}
         </p>
 
         <p><strong>Calculation:</strong></p>
 
         <p>
-            P = ${formatHydroNumber(power)} kW
+            P = ${Number(power).toFixed(2)} kW
         </p>
 
         <p><strong>Step 3: Convert into MW</strong></p>
 
         <p>
-            P = ${formatHydroNumber(power)} / 1000
+            P = ${Number(power).toFixed(2)} / 1000
         </p>
 
         <p>
-            P = ${formatHydroNumber(powerMW)} MW
+            P = ${Number(powerMW).toFixed(2)} MW
         </p>
 
         <p><strong>Final Answer:</strong></p>
 
         <p class="power-result-value">
             Power Available at Mean Flow =
-            ${formatHydroNumber(powerMW)} MW
-            (${formatHydroNumber(power)} kW)
+            ${Number(powerMW).toFixed(2)} MW
+            (${Number(power).toFixed(2)} kW)
         </p>
 
     `;
@@ -2239,13 +2239,13 @@ function displayMeanFlowPower(inputs, results) {
         <h3>2. Power Available at Mean Flow</h3>
 
         <p class="power-result-value">
-            ${formatHydroNumber(powerMW)} MW
-            (${formatHydroNumber(power)} kW)
+            ${Number(powerMW).toFixed(2)} MW
+            (${Number(power).toFixed(2)} kW)
         </p>
 
         <p>
             Mean Monthly Discharge:
-            ${formatHydroNumber(meanDischarge)} m³/s
+            ${Number(meanDischarge).toFixed(2)} m³/s
         </p>
 
         ${createPowerSolution(
@@ -2386,8 +2386,14 @@ function generatePowerEnergyTable(
             previousActualPower = powerRows[index - 1].actualPower;
         }
 
-        const timeDifference =
-            row.percentage - previousPercentage;
+        const currentPercentage =
+    Number(row.percentage.toFixed(2));
+
+const previousRoundedPercentage =
+    Number(previousPercentage.toFixed(2));
+
+const timeDifference =
+    currentPercentage - previousRoundedPercentage;
 
         const averagePower =
             (row.actualPower + previousActualPower) / 2;
@@ -2452,14 +2458,14 @@ function generatePowerEnergyTable(
 
             <td>${row.percentage.toFixed(2)}%</td>
 
-            <td>${row.power.toFixed(3)}</td>
+            <td>${row.power.toFixed(2)}</td>
 
             <td class="${row.isCapped ? "actual-power-capped" : ""}">
-                ${row.actualPower.toFixed(3)}
+                ${row.actualPower.toFixed(2)}
             </td>
 
             <td style="${row.isDesign ? 'color:#26364d; font-weight:500;' : ''}">
-    ${row.energy.toFixed(3)}
+    ${row.energy.toFixed(2)}
 </td>
         `;
 
@@ -2474,7 +2480,7 @@ function generatePowerEnergyTable(
     // 8. DISPLAY TOTAL ENERGY
 
 totalEnergyElement.textContent =
-    totalEnergy.toFixed(3) + " GWh";
+    totalEnergy.toFixed(2) + " GWh";
 
 
 // 9. DISPLAY POWER CALCULATION
@@ -2490,7 +2496,8 @@ displayPowerCalculation(
 
 displayEnergyCalculation(
     powerRows,
-    totalEnergy
+    totalEnergy,
+    installedCapacityMW
 );
 
 
@@ -2918,16 +2925,16 @@ ctx.restore();
     const secondaryEnergy = totalEnergy - firmEnergy;
 
     document.getElementById("pdcInstalledCapacity").textContent =
-        installedCapacityMW.toFixed(3) + " MW";
+        installedCapacityMW.toFixed(2) + " MW";
 
     document.getElementById("pdcFirmPower").textContent =
-        lastPDCFirmPower.toFixed(3) + " MW";
+        lastPDCFirmPower.toFixed(2) + " MW";
 
     document.getElementById("pdcFirmEnergy").textContent =
-        firmEnergy.toFixed(3) + " GWh";
+        firmEnergy.toFixed(2) + " GWh";
 
     document.getElementById("pdcSecondaryEnergy").textContent =
-        secondaryEnergy.toFixed(3) + " GWh";
+        secondaryEnergy.toFixed(2) + " GWh";
 
 
     // ==========================================
@@ -3073,7 +3080,7 @@ function displayPowerCalculation(rows, netHead, efficiency) {
                 (9.81 × ${row.discharge.toFixed(2)}
                 × ${netHead.toFixed(2)}
                 × ${efficiency.toFixed(4)}) / 1000
-                = <strong>${row.power.toFixed(3)} MW</strong>
+                = <strong>${row.power.toFixed(2)} MW</strong>
             </p>
         `;
 
@@ -3164,7 +3171,7 @@ function displayPowerCalculation(rows, netHead, efficiency) {
 // SHOW / HIDE SOLUTION
 // ==========================================
 
-function displayEnergyCalculation(rows, totalEnergy) {
+function displayEnergyCalculation(rows, totalEnergy, installedCapacityMW) {
 
     const container = document.getElementById(
         "energyCalculationSolutionResult"
@@ -3178,28 +3185,31 @@ function displayEnergyCalculation(rows, totalEnergy) {
 
         const n = index + 1;
 
-        const previousRow =
-            index === 0 ? row : rows[index - 1];
-
+        // First row starts from installed capacity
         const previousPercentage =
-            index === 0 ? 0 : previousRow.percentage;
+    index === 0
+        ? 0
+        : Number(rows[index - 1].percentage.toFixed(2));
+
+const currentPercentage =
+    Number(row.percentage.toFixed(2));
+
 
         const previousActualPower =
-            previousRow.actualPower;
-
-        const timeDifference =
-            row.percentage - previousPercentage;
+            index === 0
+                ? installedCapacityMW
+                : rows[index - 1].actualPower;
 
         calculations += `
             <p>
                 <strong>E${n}</strong> =
-                (${row.percentage.toFixed(2)} -
+                (${currentPercentage.toFixed(2)} -
                 ${previousPercentage.toFixed(2)}) / 100
                 ×
-                (${row.actualPower.toFixed(3)} +
-                ${previousActualPower.toFixed(3)}) / 2
+                (${row.actualPower.toFixed(2)} +
+                ${previousActualPower.toFixed(2)}) / 2
                 × (365 × 24) / 1000
-                = <strong>${row.energy.toFixed(3)} GWh</strong>
+                = <strong>${row.energy.toFixed(2)} GWh</strong>
             </p>
         `;
 
@@ -3237,7 +3247,7 @@ function displayEnergyCalculation(rows, totalEnergy) {
                 <hr>
 
                 <p>
-                    <strong>Total Energy = ${totalEnergy.toFixed(3)} GWh</strong>
+                    <strong>Total Energy = ${totalEnergy.toFixed(2)} GWh</strong>
                 </p>
 
             </div>
@@ -3263,7 +3273,6 @@ function displayEnergyCalculation(rows, totalEnergy) {
 
     });
 
-
 }
 
 
@@ -3286,7 +3295,7 @@ function displayTotalFirmSecondaryEnergy(totalEnergy, firmPowerMW) {
 
     document.getElementById("totalEnergySummaryResult").innerHTML = `
         <div class="energy-result-value">
-            ${totalEnergy.toFixed(3)}
+            ${totalEnergy.toFixed(2)}
             <span class="energy-result-unit">GWh</span>
         </div>
 
@@ -3305,7 +3314,7 @@ function displayTotalFirmSecondaryEnergy(totalEnergy, firmPowerMW) {
                 <p><strong>Total Energy</strong> = Sum of all energy values</p>
 
                 <div class="energy-solution-formula">
-                    Total Energy = ${totalEnergy.toFixed(3)} GWh
+                    Total Energy = ${totalEnergy.toFixed(2)} GWh
                 </div>
 
             </div>
@@ -3319,7 +3328,7 @@ function displayTotalFirmSecondaryEnergy(totalEnergy, firmPowerMW) {
 
     document.getElementById("firmEnergySummaryResult").innerHTML = `
         <div class="energy-result-value">
-            ${firmEnergy.toFixed(3)}
+            ${firmEnergy.toFixed(2)}
             <span class="energy-result-unit">GWh</span>
         </div>
 
@@ -3338,7 +3347,7 @@ function displayTotalFirmSecondaryEnergy(totalEnergy, firmPowerMW) {
                 <p><strong>Given:</strong></p>
 
                 <p>
-                    Firm Power = ${firmPowerMW.toFixed(3)} MW
+                    Firm Power = ${firmPowerMW.toFixed(2)} MW
                 </p>
 
                 <p><strong>Formula:</strong></p>
@@ -3354,7 +3363,7 @@ function displayTotalFirmSecondaryEnergy(totalEnergy, firmPowerMW) {
                 </p>
 
                 <div class="energy-solution-formula">
-                    Firm Energy = ${firmEnergy.toFixed(3)} GWh
+                    Firm Energy = ${firmEnergy.toFixed(2)} GWh
                 </div>
 
             </div>
@@ -3368,7 +3377,7 @@ function displayTotalFirmSecondaryEnergy(totalEnergy, firmPowerMW) {
 
     document.getElementById("secondaryEnergySummaryResult").innerHTML = `
         <div class="energy-result-value">
-            ${secondaryEnergy.toFixed(3)}
+            ${secondaryEnergy.toFixed(2)}
             <span class="energy-result-unit">GWh</span>
         </div>
 
@@ -3393,11 +3402,11 @@ function displayTotalFirmSecondaryEnergy(totalEnergy, firmPowerMW) {
                 <p><strong>Substitution:</strong></p>
 
                 <p>
-                    = ${totalEnergy.toFixed(3)} − ${firmEnergy.toFixed(3)}
+                    = ${totalEnergy.toFixed(2)} − ${firmEnergy.toFixed(2)}
                 </p>
 
                 <div class="energy-solution-formula">
-                    Secondary Energy = ${secondaryEnergy.toFixed(3)} GWh
+                    Secondary Energy = ${secondaryEnergy.toFixed(2)} GWh
                 </div>
 
             </div>

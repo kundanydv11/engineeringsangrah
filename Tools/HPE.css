@@ -2577,3 +2577,33 @@ body {
     font-size: 20px;
     font-weight: 750;
 }
+
+
+.calculation-note {
+    background: linear-gradient(145deg, #12366f, #071d49);
+    color: #ffffff;
+    padding: 17px 18px;
+    margin: 20px 5px;
+    border: 1px solid #31558c;
+    border-left: 5px solid #3985ff;
+    border-radius: 12px;
+
+    box-shadow:
+        0 5px 0 #04132f,
+        0 8px 15px rgba(7, 29, 73, 0.22);
+}
+
+.calculation-note .note-heading {
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 800;
+    letter-spacing: 0.6px;
+    margin-bottom: 9px;
+}
+
+.calculation-note p {
+    color: #e8f0ff;
+    font-size: 13px;
+    line-height: 1.7;
+    margin: 0;
+}

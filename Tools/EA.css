@@ -1234,3 +1234,70 @@ body {
 }
 
 
+
+
+
+/* =========================================
+   UNIT SELECT DROPDOWNS
+   Match existing unit labels
+   ========================================= */
+
+.economic-input-wrap select {
+    flex-shrink: 0;
+    width: auto;
+    max-width: 48%;
+    height: 54px;
+    padding: 0 30px 0 12px;
+
+    display: flex;
+    align-items: center;
+
+    background-color: #edf3fb;
+
+    border: none;
+    border-left: 1px solid #d8e2ef;
+    border-radius: 0;
+    outline: none;
+
+    color: #0b397b;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 750;
+
+    cursor: pointer;
+    appearance: none;
+    -webkit-appearance: none;
+
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%230b397b' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+
+    background-repeat: no-repeat;
+    background-position: right 10px center;
+
+    transition: 0.2s ease;
+}
+
+.economic-input-wrap select:focus {
+    background-color: #e5efff;
+}
+
+.economic-input-wrap select option {
+    background: #ffffff;
+    color: #0b2856;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+/* Mobile adjustment */
+
+@media (max-width: 600px) {
+
+    .economic-input-wrap select {
+        height: 50px;
+        padding-left: 9px;
+        padding-right: 25px;
+        max-width: 52%;
+        font-size: 12px;
+
+        background-position: right 7px center;
+    }
+}
