@@ -4,6 +4,34 @@
 
 const searchData = [
 
+    // Hydropower Engineering
+    // Subject
+    {
+        title: "Hydropower Engineering",
+        description: "7th Semester Subject",
+        type: "Subject",
+        icon: "fa-book-open",
+        action: "subject7"
+    },
+
+    // Chapter 2
+{
+    title: "Power Potential and Energy Estimation",
+    description: "Chapter 2 - Hydropower Engineering",
+    type: "Chapter",
+    icon: "fa-layer-group",
+    action: "chapterH",
+    chapter: 2
+},
+{
+    title: "Numericals - Power Potential and Energy Estimation",
+    description: "Chapter 2 - Hydropower Engineering",
+    type: "Numericals",
+    icon: "fa-calculator",
+    action: "resourceH",
+    url: "Numerical/HE2.html"
+},
+
 
        // Engineering Tools
 
