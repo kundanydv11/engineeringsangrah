@@ -12,7 +12,240 @@
 
     <h1>Power Potential and Energy Estimation</h1>
 
-    <!-- TYPE 1 NUMERICAL BOX -->
+    <div class="numerical-box">
+
+  <h2 class="numerical-title">
+    Type 1: Flow Duration Curve
+  </h2>
+
+    <p>
+      In a Nepalese river, the mean monthly flow for the year 2024
+      are given below :
+    </p>
+
+    <div class="table-wrap fdc-table-wrap">
+          <table class="fdc-table fdc-ranking-table">
+            <thead>
+              <tr>
+                <th>Month</th>
+                <th>Jan</th><th>Feb</th><th>Mar</th><th>Apr</th><th>May</th><th>Jun</th>
+                <th>Jul</th><th>Aug</th><th>Sep</th><th>Oct</th><th>Nov</th><th>Dec</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th>Q (m³/s)</th>
+                <td>50</td><td>40</td><td>30</td><td>25</td><td>10</td><td>75</td>
+                <td>125</td><td>150</td><td>120</td><td>100</td><td>75</td><td>70</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+      
+
+      <p>
+        I. Estimate the discharge corresponding to a probability of exceedance of 90%.
+      </p>
+
+      <p>
+        II. Find out the design discharge corresponding to a
+        probability of exceedance of 40%.
+      </p>
+
+      <p>III. Draw the flow duration curve (FDC).</p>
+
+      <p>
+       IV.  Calculate the power available at the mean flow of water
+        if the available head is 100 m at the site and the overall
+        efficiency of the plant is 85%.
+      </li>
+    </p>
+
+  </section>
+
+  <!-- SHOW SOLUTION BUTTON -->
+
+  <div class="solution-toggle">
+    <button
+      type="button"
+      class="show-solution"
+      onclick="toggleSolution('numericalSolution2', this)">
+      Show Numerical Solution
+    </button>
+  </div>
+
+  <!-- SOLUTION -->
+
+  <div id="numericalSolution2" class="solution-content" hidden>
+
+    <h2>Solution :</h2>
+
+
+    <!-- FDC TABLE -->
+
+<section class="fdc-card">
+          <h3>Flow Duration Curve (FDC) Table :</h3>
+
+          <div class="table-wrap fdc-table-wrap">
+            <table class="fdc-table fdc-ranking-table">
+              <thead>
+                <tr>
+                  <th>Month</th>
+                  <th>Discharge<br>Q (m³/s)</th>
+                  <th>Discharge in descending<br>order (m³/s)</th>
+                  <th>Rank (m)</th>
+                  <th>Probability of exceedance (%)<br>(P = m/N × 100)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td>Jan</td><td>50</td><td>150</td><td>1</td><td>8.33</td></tr>
+                <tr><td>Feb</td><td>40</td><td>125</td><td>2</td><td>16.67</td></tr>
+                <tr><td>March</td><td>30</td><td>120</td><td>3</td><td>25</td></tr>
+                <tr><td>Apr</td><td>25</td><td>100</td><td>4</td><td>33.33</td></tr>
+                <tr><td>May</td><td>10</td><td>75</td><td>5</td><td>41.67</td></tr>
+                <tr><td>Jun</td><td>75</td><td>75</td><td>6</td><td>50</td></tr>
+                <tr><td>July</td><td>125</td><td>70</td><td>7</td><td>58.33</td></tr>
+                <tr><td>Aug</td><td>150</td><td>50</td><td>8</td><td>66.67</td></tr>
+                <tr><td>Sep</td><td>120</td><td>40</td><td>9</td><td>75</td></tr>
+                <tr><td>Oct</td><td>100</td><td>30</td><td>10</td><td>83.33</td></tr>
+                <tr><td>Nov</td><td>75</td><td>25</td><td>11</td><td>91.67</td></tr>
+                <tr><td>Dec</td><td>70</td><td>10</td><td>12</td><td>100</td></tr>
+                <tr class="fdc-total-row">
+  <td></td>
+  <td></td>
+  <td></td>
+  <td>N = 12</td>
+  <td></td>
+</tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+  
+
+    <!-- DISCHARGE AT 90% -->
+
+    <h3>I. Estimation of discharge corresponding to a probability of exceedance of 90% :</h3>
+    <p>Probability of exceedance, P = 90%</p>
+
+    <p>
+      From the FDC table :
+    </p>
+
+    <p>
+      At P<sub>1</sub> = 83.33% , discharge, Q<sub>1</sub> = 30 m³/s
+    </p>
+
+    <p>
+      At P<sub>2</sub> = 91.67% , discharge, Q<sub>2</sub> = 25 m³/s
+    </p>
+
+    <p>Using linear interpolation,</p>
+    <p>
+      Q = Q<sub>1</sub> + [(P − P<sub>1</sub>) / (P<sub>2</sub> − P<sub>2</sub>)] × (Q<sub>2</sub> − Q<sub>1</sub>)
+    </p>
+
+    <p>
+      Q₉₀ = 30 + [(90 − 83.33) / (91.67 − 83.33)] × (25 − 30)
+    </p>
+
+    <p>
+      Q₉₀ = 26 m³/s
+    </p>
+
+    <p><strong>&#8756 The discharge corresponding to 90% probability of exceedance is 26 m³/s.</strong></p>
+
+    <!-- DESIGN DISCHARGE -->
+
+    <h3>II. Calculation of design discharge (Q<sub>d</sub>) :</h3>
+    <p>Probability of exceedance is 40%</p>
+
+    <p>
+      From the FDC table :
+    </p>
+
+    <p>
+      At 33.33% , discharge = 100 m³/s
+    </p>
+
+    <p>
+      At 41.67% , discharge = 75 m³/s
+    </p>
+
+    <p>Using linear interpolation,</p>
+
+    <p>
+      Q₄₀ = 100 + [(40 − 33.33) / (41.67 − 33.33)] × (75 − 100)
+    </p>
+
+    <p>
+      Q₄₀ = 80 m³/s
+    </p>
+
+    <p><strong>&#8756 Design discharge, Qd = 80 m³/s</strong></p>
+
+      <!-- CANVAS GRAPH -->
+
+    <h3>III. Flow Duration Curve (FDC) :</h3>
+
+    <div class="fdc-chart-container"
+         style="width:100%; height:350px; position:relative;">
+
+      <canvas id="fdcChart2"
+              style="width:100%; height:100%; display:block;">
+      </canvas>
+
+    </div>
+
+    <p>
+      The FDC shows the relationship between discharge and
+      the corresponding probability of exceedance.
+    </p>
+
+    <!-- POWER CALCULATION -->
+
+    <h3>IV. Calculation of power available at mean flow</h3>
+    <p>Available Head, H = 100 m</p>
+    <p>Overall plant efficiency, η<sub>o</sub> = 85% = 0.85 </p>
+
+    <p><strong>Mean discharge, Q<sub>mean</sub> = ΣQ / N</strong></p>
+
+    <p>
+      Q<sub>mean</sub> = (50 + 40 + 30 + 25 + 10 + 75 + 125 + 150
+      + 120 + 100 + 75 + 70) / 12
+    </p>
+
+    <p>
+      Q<sub>mean</sub> = 870 / 12
+    </p>
+
+    <p><strong>&#8756 Q<sub>mean</sub> = 72.50 m³/s</strong></p>
+
+    <p><strong>Power available at mean flow, P = η<sub>o</sub> × 9.81 × Q<sub>mean</sub> × H</p></strong></p>
+
+   
+
+    <p>
+      P = (0.85 × 9.81 × 72.50 × 72.50 × 100)
+    </p>
+
+    <p>
+      P = 60,454.13 kW
+    </p>
+
+  
+
+    <p><strong>&#8756 P = 60.45 MW</strong></p>
+
+  </div>
+
+</div>
+
+</div>
+
+    <!-- TYPE 2 NUMERICAL BOX -->
     <div class="numerical-box">
 
       
@@ -20,7 +253,7 @@
       <!-- QUESTION: VISIBLE INITIALLY -->
       <section class="question-section">
 
-        <p>Type 1 : The mean monthly flow of a river at the headworks site of a ROR hydropower project is as follows :</p>
+        <p>Type 2 : The mean monthly flow of a river at the headworks site of a ROR hydropower project is as follows :</p>
 
         <div class="table-wrap fdc-table-wrap">
           <table class="fdc-table fdc-ranking-table">
@@ -235,7 +468,7 @@
     <div class="numerical-box">
 
     <p>
-     Type 2 :  A hydropower plant is to be planned in a Nepalese river, where the
+     Type 3 :  A hydropower plant is to be planned in a Nepalese river, where the
       mean monthly flows for a typical year are as follows:
     </p>
 
@@ -593,6 +826,245 @@
         ? "Hide Numerical Solution"
         : "Show Numerical Solution";
     }
+
+    function toggleSolution(solutionId, button) {
+
+  const solution = document.getElementById(solutionId);
+
+  solution.hidden = !solution.hidden;
+
+  button.textContent = solution.hidden
+    ? "Show Numerical Solution"
+    : "Hide Numerical Solution";
+
+     // Draw graph after solution becomes visible
+  if (!solution.hidden) {
+    requestAnimationFrame(() => {
+      drawFDCChart2();
+    });
+  }
+}
+
+</script>
+
+<!-- CANVAS FDC GRAPH -->
+
+<script>
+function drawFDCChart2() {
+
+  const canvas = document.getElementById("fdcChart2");
+
+  if (!canvas) return;
+
+  const ctx = canvas.getContext("2d");
+
+  const data = [
+    { x: 8.33, y: 150 },
+    { x: 16.67, y: 125 },
+    { x: 25, y: 120 },
+    { x: 33.33, y: 100 },
+    { x: 41.67, y: 75 },
+    { x: 50, y: 75 },
+    { x: 58.33, y: 70 },
+    { x: 66.67, y: 50 },
+    { x: 75, y: 40 },
+    { x: 83.33, y: 30 },
+    { x: 91.67, y: 25 },
+    { x: 100, y: 10 }
+  ];
+
+  const width = canvas.clientWidth;
+  const height = canvas.clientHeight;
+
+  if (width === 0 || height === 0) return;
+
+  const dpr = window.devicePixelRatio || 1;
+
+  canvas.width = width * dpr;
+  canvas.height = height * dpr;
+
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+  ctx.clearRect(0, 0, width, height);
+
+  const left = 48;
+  const right = 12;
+  const top = 18;
+  const bottom = 48;
+
+  const graphWidth = width - left - right;
+  const graphHeight = height - top - bottom;
+
+  const xPos = x => left + (x / 100) * graphWidth;
+  const yPos = y => top + graphHeight - (y / 160) * graphHeight;
+
+  // Background
+
+  ctx.fillStyle = "#ffffff";
+  ctx.fillRect(0, 0, width, height);
+
+  // Horizontal grid and Y-axis labels
+
+  ctx.font = "11px Arial";
+  ctx.textAlign = "right";
+  ctx.textBaseline = "middle";
+
+  for (let y = 0; y <= 150; y += 30) {
+
+    const py = yPos(y);
+
+    ctx.beginPath();
+    ctx.strokeStyle = "#dce4ed";
+    ctx.lineWidth = 1;
+    ctx.moveTo(left, py);
+    ctx.lineTo(width - right, py);
+    ctx.stroke();
+
+    ctx.fillStyle = "#334155";
+    ctx.fillText(y, left - 8, py);
+  }
+
+  // Vertical grid and X-axis labels
+
+  ctx.textAlign = "center";
+  ctx.textBaseline = "top";
+
+  for (let x = 0; x <= 100; x += 20) {
+
+    const px = xPos(x);
+
+    ctx.beginPath();
+    ctx.strokeStyle = "#dce4ed";
+    ctx.moveTo(px, top);
+    ctx.lineTo(px, height - bottom);
+    ctx.stroke();
+
+    ctx.fillStyle = "#334155";
+    ctx.fillText(x, px, height - bottom + 8);
+  }
+
+  // Axes
+
+  ctx.beginPath();
+  ctx.strokeStyle = "#0b1f4d";
+  ctx.lineWidth = 2;
+
+  ctx.moveTo(left, top);
+  ctx.lineTo(left, height - bottom);
+  ctx.lineTo(width - right, height - bottom);
+
+  ctx.stroke();
+
+  // FDC curve
+
+  ctx.beginPath();
+  ctx.strokeStyle = "#0876c9";
+  ctx.lineWidth = 3;
+  ctx.lineJoin = "round";
+
+  data.forEach((point, index) => {
+
+    const x = xPos(point.x);
+    const y = yPos(point.y);
+
+    if (index === 0) {
+      ctx.moveTo(x, y);
+    } else {
+      ctx.lineTo(x, y);
+    }
+
+  });
+
+  ctx.stroke();
+
+  // FDC data points
+
+  data.forEach(point => {
+
+    ctx.beginPath();
+    ctx.arc(xPos(point.x), yPos(point.y), 4, 0, Math.PI * 2);
+
+    ctx.fillStyle = "#0876c9";
+    ctx.fill();
+
+  });
+
+  // Reference points
+
+  const referencePoints = [
+    { x: 90, y: 26, color: "#f59e0b" },
+    { x: 40, y: 80, color: "#e53935" }
+  ];
+
+  referencePoints.forEach(point => {
+
+    const px = xPos(point.x);
+    const py = yPos(point.y);
+
+    ctx.setLineDash([7, 6]);
+    ctx.strokeStyle = point.color;
+    ctx.lineWidth = 2;
+
+    // Vertical guide
+
+    ctx.beginPath();
+    ctx.moveTo(px, py);
+    ctx.lineTo(px, height - bottom);
+    ctx.stroke();
+
+    // Horizontal guide
+
+    ctx.beginPath();
+    ctx.moveTo(left, py);
+    ctx.lineTo(px, py);
+    ctx.stroke();
+
+    ctx.setLineDash([]);
+
+    // Highlight point
+
+    ctx.beginPath();
+    ctx.arc(px, py, 6, 0, Math.PI * 2);
+
+    ctx.fillStyle = point.color;
+    ctx.fill();
+
+  });
+
+  // X-axis title
+
+  ctx.fillStyle = "#0b1f4d";
+  ctx.font = "bold 11px Arial";
+  ctx.textAlign = "center";
+
+  ctx.fillText(
+    "Probability of Exceedance (%)",
+    left + graphWidth / 2,
+    height - 14
+  );
+
+  // Y-axis title
+
+  ctx.save();
+
+  ctx.translate(12, top + graphHeight / 2);
+  ctx.rotate(-Math.PI / 2);
+
+  ctx.textAlign = "center";
+  ctx.fillText("Discharge (m³/s)", 0, 0);
+
+  ctx.restore();
+
+}
+
+// Draw graph after page loads
+
+window.addEventListener("load", drawFDCChart2);
+
+// Redraw graph when screen size changes
+
+window.addEventListener("resize", drawFDCChart2);
+
   </script>
 
 </body>
