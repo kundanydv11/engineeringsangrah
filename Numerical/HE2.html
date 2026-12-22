@@ -1028,8 +1028,389 @@
       ∴ P<sub>i</sub> = 317.82 MW </strong>
     </p>
 
+    
+
   </div>
 
+</div>
+
+<!-- Type 5 -->
+
+<div class="numerical-box">
+
+  <h3>Type 5 : 2083 Bhadra</h3>
+
+  <p>
+    A high-head PROR hydropower project is proposed on a river where the mean
+    monthly flow hydrograph for a typical dry year is given by:
+  </p>
+
+  <p>
+    Q(t) = 30 + 0.2t + 15 sin(π(t − 3)/6) m³/s
+  </p>
+
+  <p>
+    where t is the month index (t = 1 for January). The effective head
+    available on the turbines is 280 m.
+  </p>
+
+  <p>
+    <strong>I. </strong> If 15% of the mean annual river discharge must be
+    released continuously downstream as environmental flow, determine the
+    firm energy for a pure RoR plant.
+  </p>
+
+  <p>
+    <strong>II. </strong> If the average turbine discharge over the year is
+    found to be 24 m³/s, calculate the maximum annual energy generation
+    potential.
+  </p>
+
+  <p>
+    <strong>III. </strong> If the plant is designed to operate as a 5-hour
+    daily peaking plant during the dry months with Q<sub>design</sub> = Q<sub>40</sub>,
+    calculate the required volume needed to be accumulated during off-peak
+    hours for daily peaking in the driest month of the year, assuming an
+    overall plant efficiency of 86% and accounting for a 10% evaporation
+    and other losses in the pond.
+  </p>
+
+
+  <!-- SHOW / HIDE SOLUTION -->
+
+  <div class="solution-toggle">
+    <button
+      type="button"
+      class="show-solution"
+      onclick="toggleSolution('numericalSolution5', this)">
+      Show Numerical Solution
+    </button>
+  </div>
+
+  <!-- SOLUTION -->
+
+  <div id="numericalSolution5" class="solution-content" hidden>
+
+    <h3>Solution:</h3>
+
+    <h4>Given :</h4>
+
+    <p>
+      The mean monthly flow hydrograph equation is ,
+    </p>
+
+    <p>
+      Q(t) = 30 + 0.2t + 15 sin(π(t − 3)/6) m³/s
+    </p>
+
+    <p>
+      where,
+    </p>
+
+    <p>Q(t) = Mean monthly discharge (m³/s)</p>
+    <p>t = Month index (January = 1)</p>
+
+    <h4>Calculation of monthly discharge :</h4>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Month</th>
+            <th>t</th>
+            <th>Discharge Q(t)<br>(m³/s)</th>
+            <th>Discharge in Descending Order<br>(m³/s)</th>
+            <th>Rank (m)</th>
+            <th>Probability of Exceedence<br>(%)</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <tr><td>January</td><td>1</td><td>17.21</td><td>46.20</td><td>1</td><td>8.33</td></tr>
+          <tr><td>February</td><td>2</td><td>22.90</td><td>44.39</td><td>2</td><td>16.67</td></tr>
+          <tr><td>March</td><td>3</td><td>30.60</td><td>43.99</td><td>3</td><td>25.00</td></tr>
+          <tr><td>April</td><td>4</td><td>38.30</td><td>39.10</td><td>4</td><td>33.33</td></tr>
+          <tr><td>May</td><td>5</td><td>43.99</td><td>38.30</td><td>5</td><td>41.67</td></tr>
+          <tr><td>June</td><td>6</td><td>46.20</td><td>31.80</td><td>6</td><td>50.00</td></tr>
+          <tr><td>July</td><td>7</td><td>44.39</td><td>30.60</td><td>7</td><td>58.33</td></tr>
+          <tr><td>August</td><td>8</td><td>39.10</td><td>24.50</td><td>8</td><td>66.67</td></tr>
+          <tr><td>September</td><td>9</td><td>31.80</td><td>22.90</td><td>9</td><td>75.00</td></tr>
+          <tr><td>October</td><td>10</td><td>24.50</td><td>19.21</td><td>10</td><td>83.33</td></tr>
+          <tr><td>November</td><td>11</td><td>19.21</td><td>17.40</td><td>11</td><td>91.67</td></tr>
+          <tr><td>December</td><td>12</td><td>17.40</td><td>17.21</td><td>12</td><td>100.00</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h4>I. Calculation of firm energy for a pure RoR plant :</h4>
+
+    <p>
+      Effective head, H = 280 m
+    </p>
+
+    <p>
+      Overall plant efficiency, η<sub>o</sub> = 86% = 0.86
+    </p>
+
+    <p>
+      Mean annual discharge, Q<sub>mean</sub> = ΣQ(t) / 12
+    </p>
+
+   
+
+    <p>
+      Q<sub>mean</sub> = 375.60 / 12
+    </p>
+
+    <p>
+      ∴ Q<sub>mean</sub> = 31.30 m³/s
+    </p>
+
+    <p>
+      Environmental flow, Q<sub>e</sub> = 15% of Q<sub>mean</sub>
+    </p>
+
+    <p>
+      Q<sub>e</sub> = 0.15 × 31.30
+    </p>
+
+    <p>
+      ∴ Q<sub>e</sub> = 4.695 m³/s
+    </p>
+
+    <p>Minimum discharge, Q<sub>min</sub> = 17.21 m³/s
+      <span>(January, driest month)</span> </p>
+
+
+    <p>
+      ( The firm discharge is the minimum available river flow after releasing
+      the environmental flow. )
+    </p>
+
+    <p>
+      Firm discharge, Q<sub>f</sub> = Q<sub>min</sub> − Q<sub>e</sub>
+    </p>
+
+    <p>
+      Q<sub>f</sub> = 17.21 − 4.695
+    </p>
+
+    <p>
+      ∴ Q<sub>f</sub> = 12.515 m³/s
+    </p>
+
+    <p>Firm power, P<sub>f</sub> = (9.81 × η<sub>o</sub> × Q<sub>f</sub> × H) / 1000 </p>
+
+
+    <p>
+      P<sub>f</sub> = (9.81 × 0.86 × 12.515 × 280) / 1000
+    </p>
+
+    <p>
+      ∴ P<sub>f</sub> = 29.56 MW
+    </p>
+
+    <p><strong>&#8756 Firm energy, E<sub>f</sub> = (P<sub>f</sub> × 365 × 24) / 1000</strong></p>
+
+
+    <p>
+      E<sub>f</sub> = (29.56 × 365 × 24) / 1000
+    </p>
+
+    <p><strong>
+      ∴ E<sub>f</sub> = 258.95 GWh / year </strong>
+    </p>
+
+    <h4>II. Calculation of maximum annual energy generation potential :</h4>
+
+    <p>
+      Average turbine discharge, Q<sub>avg</sub> = 24 m³/s
+    </p>
+
+    <p>
+     Average power, P<sub>avg</sub> = (9.81 × η<sub>o</sub> × Q<sub>avg</sub> × H) / 1000
+    </p>
+
+    <p>
+      P<sub>avg</sub> = (9.81 × 0.86 × 24 × 280) / 1000
+    </p>
+
+    <p>
+      ∴ P<sub>avg</sub> = 56.69 MW
+    </p>
+
+    <p><strong>
+      &#8756 The maximum annual energy generation potential is ,</strong>
+    </p>
+
+    <p>
+      E<sub>annual</sub> = (P<sub>avg</sub> × 365 × 24) / 1000
+    </p>
+
+    <p>
+      E<sub>annual</sub> = (56.69 × 365 × 24) / 1000
+    </p>
+
+    <p><strong>
+      ∴ E<sub>annual</sub> = 496.6 GWh / year
+    </strong></p>
+
+
+    <h4>III. Calculation of required volume accumulated for daily peaking in the driest month :</h4>
+
+    <p>
+      Peaking hours = 5 hours / day
+    </p>
+
+    <p>
+      Off-peak hours = 24 − 5 = 19 hours / day
+    </p>
+
+    <p>
+      Evaporation and other losses = 10%
+    </p>
+
+    <p>
+      Design discharge, Q<sub>design</sub> = Q<sub>40</sub>
+    </p>
+
+    <p>
+      Q<sub>40</sub> = 39.10 +
+      [(40 − 33.33) × (38.30 − 39.10)] /
+      (41.67 − 33.33)
+    </p>
+
+    <p><strong>
+      ∴ Q<sub>40</sub> = 38.46 m³/s
+    </strong></p>
+
+    <p>
+      Available discharge in the driest month (January) is ,
+    </p>
+
+    <p>
+      Q<sub>min</sub> = Q<sub>Jan</sub> = 17.21 m³/s
+    </p>
+
+    <p>
+      Environmental flow, Q<sub>e</sub> = 4.695 m³/s
+    </p>
+
+    <p>
+      Available discharge, Q<sub>available</sub> =
+      Q<sub>min</sub> − Q<sub>e</sub>
+    </p>
+
+    <p>
+      Q<sub>available</sub> = 17.21 − 4.695
+    </p>
+
+    <p><strong>
+      ∴ Q<sub>available</sub> = 12.515 m³/s
+    </strong></p>
+
+    <p>
+      Additional discharge required during peak hours ,
+    </p>
+
+    <p>
+      Q<sub>additional</sub> =
+      Q<sub>design</sub>(Q<sub>40</sub>) − Q<sub>available</sub>
+    </p>
+
+    <p>
+     Q<sub>additional</sub> = 38.46 − 12.515
+    </p>
+
+    <p><strong>
+      ∴ Q<sub>additional</sub> = 25.945 m³/s
+    </strong></p>
+
+    <h4>Required useful storage volume is ,</h4>
+
+    <p>
+      For 5 hours of peaking,
+    </p>
+
+    <p>
+      V = Q<sub>additional</sub> × 5 × 60 × 60
+    </p>
+
+    <p>
+      V = 25.945 × 5 × 60 × 60
+    </p>
+
+    <p><strong>
+      ∴ V = 467,010 m³ (≈ 0.467 Mm³)
+    </strong></p>
+
+    <p>
+      Accounting for 10% evaporation and other losses, only
+      90% of the stored water is usable.
+    </p>
+
+    <p><strong>
+     &#8756 The required volume to be accumulated during the
+      off-peak hours is ,</strong>
+    </p>
+
+    <p>
+      V<sub>required</sub> = V / (1 − 0.10)
+    </p>
+
+    <p>
+      V<sub>required</sub> = 467,010 / 0.90
+    </p>
+
+    <p><strong>
+      ∴ V<sub>required</sub> ≈ 518,900 m³
+      = 0.519 million m³
+    </strong></p>
+
+    <h4>Feasibility check :</h4>
+
+    <p>
+      Over the 19 off-peak hours, the river supplies,
+    </p>
+
+    <p>
+      V<sub>river</sub> =
+      Q<sub>available</sub> × 19 × 60 × 60
+    </p>
+
+    <p>
+      = 12.515 × 19 × 60 × 60
+    </p>
+
+    <p>
+      ∴ V<sub>river</sub> = 856,026 m³
+    </p>
+
+    <p>
+      After accounting for 10% losses, the usable volume is,
+    </p>
+
+    <p>
+      V<sub>usable</sub> = 856,026 × 0.90
+    </p>
+
+    <p><strong>
+      ∴ V<sub>usable</sub> = 770,423 m³
+    </strong></p>
+
+    <p>
+    Since the available usable storage volume (770,423 m³) is greater than the required storage volume (467,010 m³), sufficient water is available during off-peak hours to meet the storage requirement for daily peaking.
+    </p>
+
+    <p><strong>
+      ∴ The proposed 5-hour daily peaking operation is feasible.
+    </strong></p>
+
+    <p><strong>
+      Final required storage volume ≈ 0.519 million m³.
+    </strong></p>
+
+  </div>
 </div>
 
   </main>
