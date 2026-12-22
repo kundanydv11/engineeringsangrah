@@ -15,7 +15,7 @@
     <div class="numerical-box">
 
   <h2 class="numerical-title">
-    Type 1: Flow Duration Curve
+    Type 1 : Flow Duration Curve
   </h2>
 
     <p>
@@ -472,44 +472,24 @@
       mean monthly flows for a typical year are as follows :
     </p>
 
-    <div class="table-wrap">
-      <table>
-        <thead>
-          <tr>
-            <th>Month</th>
-            <th>Jan</th>
-            <th>Feb</th>
-            <th>Mar</th>
-            <th>Apr</th>
-            <th>May</th>
-            <th>Jun</th>
-            <th>Jul</th>
-            <th>Aug</th>
-            <th>Sep</th>
-            <th>Oct</th>
-            <th>Nov</th>
-            <th>Dec</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <th>Q (m³/sec.)</th>
-            <td>4.4</td>
-            <td>3.9</td>
-            <td>3.4</td>
-            <td>4.2</td>
-            <td>5.6</td>
-            <td>16.5</td>
-            <td>78.1</td>
-            <td>108.9</td>
-            <td>52.8</td>
-            <td>22.0</td>
-            <td>9.9</td>
-            <td>6.4</td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
+    <div class="table-wrap fdc-table-wrap">
+          <table class="fdc-table fdc-ranking-table">
+            <thead>
+              <tr>
+                <th>Month</th>
+                <th>Jan</th><th>Feb</th><th>Mar</th><th>Apr</th><th>May</th><th>Jun</th>
+                <th>Jul</th><th>Aug</th><th>Sep</th><th>Oct</th><th>Nov</th><th>Dec</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th>Q (m³/s)</th>
+                <td>4.4</td><td>3.9</td><td>3.4</td><td>4.2</td><td>5.6</td><td>16.5</td>
+                <td>78.1</td><td>108.9</td><td>52.8</td><td>22</td><td>9.9</td><td>6.4</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
 
     <p><strong>Other data pertaining to the plan are as follows :</strong></p>
 
@@ -806,6 +786,246 @@
     <p>
       &#8756 The required daily peaking reservoir capacity is
       <strong>1,296,000 m³.</strong>
+    </p>
+
+  </div>
+
+</div>
+
+<!--Type 4-->
+
+<div class="numerical-box">
+
+ 
+
+    <p>
+      Type 4 : The hydrograph of typical river of Nepal follows the equation as :
+    </p>
+
+    <p class="equation">
+      Q<sub>t</sub> = 5.589t<sup>2</sup> − 51.275t + 139.94
+    </p>
+
+    <p>
+      where, Q<sub>t</sub> is the mean monthly discharge in m<sup>3</sup>/sec.
+      and t is the time in month counted as October as the first month and so on.
+    </p>
+
+    <p>
+      A hydropower plant has to develop in this river with net head of
+      150 m and overall efficiency as 85% and the environmental flow is
+      not considered.
+    </p>
+
+    <p>
+      I. Calculate the installed capacity and firm energy for ROR project
+      that will be developed for design discharge as Q<sub>40</sub>.
+    </p>
+
+    <p>
+      II. If the project has to design as peaking run of river (PROR)
+      for 6 hours daily peaking (3 hrs. in morning and 3 hrs. in evening)
+      with design discharge as Q<sub>40</sub>. What is the installed
+      capacity of the PROR project? Assume that the project is designed
+      such a way that 50% of available flow is used during off peak hours
+      and remaining 50% of available flow is stored for peak hour generation.
+      Neglect all the losses.
+    </p>
+
+  <!-- SHOW / HIDE SOLUTION -->
+
+  <div class="solution-toggle">
+    <button
+      type="button"
+      class="show-solution"
+      onclick="toggleSolution('numericalSolution4', this)">
+      Show Numerical Solution
+    </button>
+  </div>
+
+  <!-- SOLUTION -->
+
+  <div id="numericalSolution4" class="solution-content" hidden>
+
+    <h3>Solution :</h3>
+
+
+    <h3>Given :</h3>
+
+    <p>Hydrograph equation is,</p>
+
+    <p class="equation">
+      Q<sub>t</sub> = 5.589t<sup>2</sup> − 51.275t + 139.94
+    </p>
+
+    <p>where,</p>
+
+    <p>
+      Q<sub>t</sub> = Mean monthly discharge (m<sup>3</sup>/s)
+    </p>
+
+    <p>
+      t = Month index (October = 1)
+    </p>
+
+
+    <h4>Calculation of monthly discharge :</h4>
+
+    <p>
+      Using the given hydrograph equation, monthly discharge is calculated
+      by taking October as the first month.
+    </p>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Month</th>
+            <th>t</th>
+            <th>Discharge (Q<sub>t</sub>) (m<sup>3</sup>/s)</th>
+            <th>Discharge in descending order (m<sup>3</sup>/s)</th>
+            <th>Rank (m)</th>
+            <th>Probability of exceedance %</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <tr><td>January</td><td>4</td><td>24.264</td><td>329.456</td><td>1</td><td>8.33</td></tr>
+          <tr><td>February</td><td>5</td><td>23.290</td><td>252.284</td><td>2</td><td>16.67</td></tr>
+          <tr><td>March</td><td>6</td><td>33.494</td><td>186.090</td><td>3</td><td>25.00</td></tr>
+          <tr><td>April</td><td>7</td><td>54.876</td><td>131.174</td><td>4</td><td>33.33</td></tr>
+          <tr><td>May</td><td>8</td><td>87.436</td><td>94.254</td><td>5</td><td>41.67</td></tr>
+          <tr><td>June</td><td>9</td><td>131.174</td><td>87.436</td><td>6</td><td>50.00</td></tr>
+          <tr><td>July</td><td>10</td><td>186.090</td><td>59.746</td><td>7</td><td>58.33</td></tr>
+          <tr><td>August</td><td>11</td><td>252.284</td><td>54.876</td><td>8</td><td>66.67</td></tr>
+          <tr><td>September</td><td>12</td><td>329.456</td><td>36.416</td><td>9</td><td>75.00</td></tr>
+          <tr><td>October</td><td>1</td><td>94.254</td><td>33.494</td><td>10</td><td>83.33</td></tr>
+          <tr><td>November</td><td>2</td><td>59.746</td><td>24.264</td><td>11</td><td>91.67</td></tr>
+          <tr><td>December</td><td>3</td><td>36.416</td><td>23.290</td><td>12</td><td>100.00</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h4>I.  Calculation of installed capacity and firm energy for ROR project</h4>
+
+   
+
+    <p><strong> Desugn discharge (Q<sub>40</sub>) : </strong>
+    </p>
+
+    <p>Q<sub>40</sub> = 131.174 + [(40 − 33.33) / (41.67 − 33.33)] × (94.254 − 131.174)</p>
+
+    <p>
+      ∴ Q<sub>40</sub> = 101.64 m<sup>3</sup>/s
+    </p>
+
+     <p>
+      Net head, H = 150 m
+    </p>
+
+    <p>
+      Overall efficiency, η<sub>o</sub> = 85% = 0.85
+    </p>
+
+    <p><strong>
+      Installed capacity (P<sub>i</sub>) : </strong>
+    </p>
+
+    <p>P<sub>i</sub> = γη<sub>o</sub>Q<sub>d</sub>H</p>
+
+   <p>
+      P<sub>i</sub> =
+      (9.81 × 0.85 × 101.64 × 150) / 1000
+    </p>
+
+    <p><strong>
+     &#8756 P<sub>i</sub> = 127.13 MW </strong>
+    </p>
+
+    <p>
+      Minimum discharge, Q<sub>min</sub> = 23.29 m<sup>3</sup>/s
+    </p>
+
+    <p>
+      Firm power, P<sub>f</sub> =
+      γη<sub>o</sub>Q<sub>min</sub>H / 1000
+    </p>
+
+    
+
+    <p>
+      P<sub>f</sub> =
+      (9.81 × 0.85 × 23.29 × 150) / 1000
+    </p>
+
+    <p>
+     &#8756 P<sub>f</sub> = 29.13 MW
+    </p>
+
+    <p><strong>
+      Firm energy (E<sub>f</sub>) : </strong>
+    </p>
+
+    <p>E<sub>f</sub> =
+      (P<sub>f</sub> × 365 × 24) / 1000</p>
+
+    <p>
+      E<sub>f</sub> =
+      (29.13 × 365 × 24) / 1000
+    </p>
+
+    <p><strong>
+     &#8756 E<sub>f</sub> = 255.18 GWh </strong>
+    </p>
+
+    <h4>II. Calculation of installed capacity for PROR project</h4>
+
+    <p>
+      Water stored during 18 off-peak hours,
+    </p>
+
+    <p>
+      V = 0.5 × 101.64 × 18 × 60 × 60
+    </p>
+
+    <p>
+      V = 3293136 m<sup>3</sup>
+    </p>
+
+    <p>
+      Discharge from storage during 6 peak hours,
+    </p>
+
+    <p>
+      Q<sub>s</sub> =
+      3293136 / (6 × 60 × 60)
+    </p>
+
+    <p>
+      Q<sub>s</sub> = 152.46 m<sup>3</sup>/s
+    </p>
+
+    <p>
+      Total peak discharge, Q<sub>p</sub> = 101.64 + 152.46
+    </p>
+
+
+    <p>
+      Q<sub>p</sub> = 254.10 m<sup>3</sup>/s
+    </p>
+
+    <p><strong>
+      Installed capacity, P<sub>i</sub> = γη<sub>o</sub>Q<sub>p</sub>H </strong>
+    </p>
+
+
+    <p>
+      P<sub>i</sub> =
+      (9.81 × 0.85 × 254.10 × 150) / 1000
+    </p>
+
+    <p><strong>
+      ∴ P<sub>i</sub> = 317.82 MW </strong>
     </p>
 
   </div>
