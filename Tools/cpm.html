@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CPM Calculator | Engineering Sangrah</title>
+
+    <link rel="stylesheet" href="cpm.css">
+</head>
+
+<body>
+
+    <main class="cpm-container">
+
+        <header class="cpm-header">
+            <h1>CPM Calculator</h1>
+            <p>Critical Path Method using Activity on Arrow (AOA)</p>
+        </header>
+
+        <!-- Activity Input Section -->
+        <section class="cpm-section">
+
+            <h2>1. Activity Information</h2>
+
+            <p class="cpm-description">
+                Enter each activity, its duration and its immediate
+                predecessor activities.
+            </p>
+
+            <div class="cpm-table-wrapper">
+                <table id="activityTable">
+
+                    <thead>
+                        <tr>
+                            <th>Activity</th>
+                            <th>Duration</th>
+                            <th>Predecessor</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="activityTableBody">
+                        <!-- Activity rows will be added using JavaScript -->
+                    </tbody>
+
+                </table>
+            </div>
+
+            <div class="cpm-actions">
+                <button type="button" id="addActivityBtn">
+                    + Add Activity
+                </button>
+
+                <button type="button" id="calculateCPMBtn">
+                    Calculate CPM
+                </button>
+            </div>
+
+        </section>
+
+       
+        <!-- Network Diagram -->
+<section class="cpm-section" id="networkSection">
+
+    <h2>2. AOA Network Diagram</h2>
+
+    <div class="network-legend">
+
+        <div class="legend-item">
+            <span class="legend-line normal-line"></span>
+            Normal Activity
+        </div>
+
+        <div class="legend-item">
+            <span class="legend-line critical-line"></span>
+            Critical Activity
+        </div>
+
+        <div class="legend-item">
+            <span class="legend-line dummy-line"></span>
+            Dummy Activity
+        </div>
+
+    </div>
+
+    <div id="networkDiagram">
+        Network diagram will appear here.
+    </div>
+
+</section>
+
+
+
+        <!-- Calculation Results -->
+        <section class="cpm-section" id="resultsSection">
+
+    <h2>3. CPM Calculation Results</h2>
+
+    <div class="cpm-table-wrapper">
+        <table id="cpmResultsTable">
+
+            <thead>
+                <tr>
+                    <th rowspan="2">S.N.</th>
+                    <th rowspan="2">Activity</th>
+                    <th rowspan="2">Duration</th>
+
+                    <th colspan="2">Forward Pass</th>
+
+                    <th colspan="2">Backward Pass</th>
+
+                    <th colspan="4">Float Calculation</th>
+
+                    <th rowspan="2">Remarks</th>
+                </tr>
+
+                <tr>
+                    <th>EST</th>
+                    <th>EFT</th>
+
+                    <th>LST</th>
+                    <th>LFT</th>
+
+                    <th>TF</th>
+                    <th>FF</th>
+                    <th>IndF</th>
+                    <th>IntF</th>
+                </tr>
+            </thead>
+
+            <tbody id="cpmResults">
+                <tr>
+                    <td colspan="12">
+                        CPM results will appear here.
+                    </td>
+                </tr>
+            </tbody>
+
+        </table>
+    </div>
+
+</section>
+
+<div id="cpmSummary"></div>
+
+        
+
+    </main>
+
+    <script src="cpm.js"></script>
+
+</body>
+</html>

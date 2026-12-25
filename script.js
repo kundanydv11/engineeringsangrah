@@ -1418,7 +1418,7 @@ function showTool() {
 
                 <p>
                     Explore practical engineering utilities.
-                    Simplify calculations, convert units,
+                    Simplify calculations 
                     and develop your technical skills
                     with useful tools.
                 </p>
@@ -1502,6 +1502,25 @@ function showTool() {
             <div class="tools-card-content">
 
                 <h3>FDC, Power, Energy, PDC Calculator</h3>
+
+            </div>
+
+            <div class="tools-arrow">
+                <span>→</span>
+            </div>
+
+        </a>
+
+         <!-- CPM-->
+        <a href="Tools/cpm.html" class="tools-card">
+
+            <div class="tools-image">
+                <img src="Images/cpm.jpeg"alt="CPM">
+            </div>
+
+            <div class="tools-card-content">
+
+                <h3>CPM Calculator</h3>
 
             </div>
 
